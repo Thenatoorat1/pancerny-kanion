@@ -668,7 +668,7 @@ body{padding:0!important;overflow:hidden}
     </div>
 
     <div class="ov" id="title">
-      <div class="ver" id="verTag" data-nt>v1.4 CG · 22.11.2026</div>
+      <div class="ver" id="verTag" data-nt>v1.5 CG · 23.12.2026</div>
       <div class="hero"><div class="sign ol big">PANCERNY KANION</div><canvas id="titleArt" width="1440" height="630" aria-hidden="true"></canvas><div class="subsign">INWAZJA Z KSIĘŻYCA</div></div>
       <p class="tagline">Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.</p>
       <div class="epiban plate" id="epiBan" hidden><span class="epi-i" aria-hidden="true">⚠</span><p>Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.</p><div class="epi-b"><button class="pill ghost" id="epiMore">WIĘCEJ</button><button class="pill ghost" id="epiLess">OGRANICZ EFEKTY</button><button class="pill on" id="epiOk">ROZUMIEM</button></div></div>
@@ -750,7 +750,7 @@ body{padding:0!important;overflow:hidden}
         <p class="note">Muzyka jest generowana na żywo i ma osobny klimat dla menu i każdej mapy.</p>
         <button class="pill ghost" id="sndTest">SPRAWDŹ DŹWIĘK</button>
       </div>
-      <div class="pane plate" data-pane="obraz" hidden><div class="seg" id="fxSeg"></div><p class="note" data-rich="photo"><b>Ostrzeżenie o fotowrażliwości.</b> Gra zawiera błyski światła, wybuchy, migające elementy i drgania ekranu. U niewielkiej części osób takie efekty mogą wywołać napad padaczki, nawet jeśli wcześniej nigdy go nie miały. Jeśli ty lub ktoś w twojej rodzinie choruje na padaczkę, przed grą porozmawiaj z lekarzem. Natychmiast przerwij grę, jeśli poczujesz zawroty głowy, zaburzenia widzenia, drganie oczu lub mięśni, dezorientację albo mimowolne ruchy.<br><b>Ograniczone</b> mocno zmniejsza drgania ekranu i błyski (atom, pioruny) i wyłącza miganie trafionego czołgu. <b>Wyłączone</b> usuwa drgania ekranu i błyski całkowicie. Same wybuchy zostają, bo są częścią rozgrywki.</p></div>
+      <div class="pane plate" data-pane="obraz" hidden><div class="seg" id="fxSeg"></div><div class="seg" id="gfxSeg"></div><p class="note" data-rich="photo"><b>Ostrzeżenie o fotowrażliwości.</b> Gra zawiera błyski światła, wybuchy, migające elementy i drgania ekranu. U niewielkiej części osób takie efekty mogą wywołać napad padaczki, nawet jeśli wcześniej nigdy go nie miały. Jeśli ty lub ktoś w twojej rodzinie choruje na padaczkę, przed grą porozmawiaj z lekarzem. Natychmiast przerwij grę, jeśli poczujesz zawroty głowy, zaburzenia widzenia, drganie oczu lub mięśni, dezorientację albo mimowolne ruchy.<br><b>Ograniczone</b> mocno zmniejsza drgania ekranu i błyski (atom, pioruny) i wyłącza miganie trafionego czołgu. <b>Wyłączone</b> usuwa drgania ekranu i błyski całkowicie. Same wybuchy zostają, bo są częścią rozgrywki.</p></div>
       <div class="pane plate" data-pane="opis" data-rich="help" hidden>
         <b>Kampania „Inwazja z Księżyca”:</b> 15 misji w 3 sektorach, od pustkowi na Ziemi aż do gniazda Królowej Roju na Księżycu. Za każdą misję zdobywasz do 3 gwiazdek: za wygraną, za wygraną z co najmniej połową życia i za zadanie specjalne. Doświadczenie (XP) podnosi twój poziom, a każdy poziom daje kapsle i odblokowuje nowe części czołgu, bronie u handlarza, zaopatrzenie (power-upy kupowane przed misją) i ulepszenia w warsztacie. Kapsle i kupiona amunicja przechodzą między misjami.<br>
         Gracze grają po kolei, każdy ma 30 sekund na ruch. Ustaw kąt i siłę, uwzględnij wiatr. Wygrywa ostatni czołg na polu.<br>
@@ -805,6 +805,9 @@ const DMG=0.8,G0=320,DT=1/120,SPD0=6.8,WINDK=14,TURN=30;
 let W=1440,H=810,U=1,SPD=SPD0,K=1,G=G0;
 let hitStop=0,ufoEvery=0,fxLevel=0;const CAMP={on:false,mi:0,sel:0,saved:null,sup:[]};
 try{const v=localStorage.getItem('armored-canyon-efekty');if(v!=null)fxLevel=Math.max(0,Math.min(2,(+v)|0));else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)fxLevel=1}catch(e){}
+let gfxOn=true,SHK={x:0,y:0};
+try{if(localStorage.getItem('armored-canyon-webgl')==='0')gfxOn=false}catch(e){}
+if(/[?&]gl=0\b/.test(location.search))gfxOn=false;
 const fxMul=()=>[1,.35,0][fxLevel]||0,fxFlash=()=>[1,.3,0][fxLevel]||0;
 const $=id=>document.getElementById(id);
 /* ---------- CrazyGames SDK v3 (works without it: preview, local files, other hosts) ---------- */
@@ -926,7 +929,7 @@ const EN={
 'Drugi gracz wybiera „GRAJ ONLINE” → „DOŁĄCZ” i wpisuje ten kod. Gospodarz ustala zasady, a każdy wybiera swój czołg.':'The other player picks “PLAY ONLINE” → “JOIN” and types this code. The host sets the rules and everyone picks their own tank.',
 'RUCH POMINIĘTY':'MOVE SKIPPED','Zamknij podgląd':'Close preview','ŚWIAT':'WORLD','TO URZĄDZENIE':'THIS DEVICE','Przybliż':'Zoom in','Oddal':'Zoom out','Pokaż aktywny czołg':'Show active tank','Pełny ekran':'Fullscreen','Nalot':'Airstrike','CEL NALOTU':'STRIKE TARGET','WEZWIJ':'CALL IN','WŁĄCZ':'ACTIVATE','TARCZA WŁĄCZONA':'SHIELD ON','HANDLARZ':'TRADER','TOWAR':'GOODS','KAPSLE':'CAPS',
 'Za darmo co rundę: Pocisk bez limitu, 2 Miniguny, 2 Skoczki. Niezużyte zakupy zostają.':'Free every round: unlimited Shells, 2 Miniguns, 2 Bouncers. Unused items carry over.','Mniej':'Less','Więcej':'More','JĘZYK':'LANGUAGE',
-"KAMPANIA":"CAMPAIGN","SZYBKA BITWA":"QUICK BATTLE","INWAZJA Z KSIĘŻYCA":"MOON INVASION","Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.":"The aliens have taken the Moon and are landing on Earth. Lead the last tank battalion from the wasteland all the way to the Hive Queen’s nest.","Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.":"Photosensitivity warning: the game contains flashes, explosions and screen shake that may trigger seizures in people with photosensitive epilepsy. You can reduce them at any time in the Display menu.","WIĘCEJ":"MORE","OGRANICZ EFEKTY":"REDUCE EFFECTS","OBRAZ":"DISPLAY","EFEKTY EKRANU:":"SCREEN EFFECTS:","PEŁNE":"FULL","OGRANICZONE":"REDUCED","Księżycowy pył":"Moon dust","Kosmiczny fiolet":"Cosmic violet",
+"KAMPANIA":"CAMPAIGN","GRAFIKA:":"GRAPHICS:","KLASYCZNA":"CLASSIC","SZYBKA BITWA":"QUICK BATTLE","INWAZJA Z KSIĘŻYCA":"MOON INVASION","Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.":"The aliens have taken the Moon and are landing on Earth. Lead the last tank battalion from the wasteland all the way to the Hive Queen’s nest.","Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.":"Photosensitivity warning: the game contains flashes, explosions and screen shake that may trigger seizures in people with photosensitive epilepsy. You can reduce them at any time in the Display menu.","WIĘCEJ":"MORE","OGRANICZ EFEKTY":"REDUCE EFFECTS","OBRAZ":"DISPLAY","EFEKTY EKRANU:":"SCREEN EFFECTS:","PEŁNE":"FULL","OGRANICZONE":"REDUCED","Księżycowy pył":"Moon dust","Kosmiczny fiolet":"Cosmic violet",
 'Księżyc':'Moon','BRAK ATMOSFERY':'NO ATMOSPHERE','NOC I UFO':'NIGHT & UFOS',
 'Kratery w księżycowym pyle. Niska grawitacja: pociski lecą dwa razy dalej, a skoki są wysokie. Brak powietrza, więc nie ma wiatru.':'Craters in lunar dust. Low gravity: shells fly twice as far and jumps go high. No air, so no wind.',
 'Nocne ruiny we mgle. Co 3 kolejki przylatuje spodek i promieniem spuszcza ufoludki. Spodek można zestrzelić!':'Ruins at night, shrouded in fog. Every 3 rounds of turns a saucer arrives and beams aliens down. You can shoot the saucer down!',
@@ -3011,6 +3014,7 @@ function camUpdate(dt){fitCanvas();
 const scr2w=(cx,cy)=>{const r=cv.getBoundingClientRect();return{x:cam.vx+(cx-r.left)/cam.s,y:cam.vy+(cy-r.top)/cam.s}};
 function render(){
   const shk=shake*fxMul(),sx=shk?rand(-shk,shk):0,sy=shk?rand(-shk,shk):0,cs=cam.s*cam.dpr;
+  SHK.x=sx;SHK.y=sy;
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#14110e';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.setTransform(cs,0,0,cs,(-cam.vx+sx)*cs,(-cam.vy+sy)*cs);
   if(cam.vy<0){if(cam.vy<-H*SKY_UP){ctx.fillStyle=skyTopCol||(MAP.space?'#010103':MAP.night?'#04050b':'#0e0b0a');ctx.fillRect(cam.vx-20,cam.vy-20,cam.vw+40,-H*SKY_UP-cam.vy+22)}ctx.drawImage(skyRow,0,0,skyRow.width,1,0,-H*SKY_UP,W,H*SKY_UP+1);ctx.drawImage(skyTop,0,-H*SKY_UP,W,H*SKY_UP+1)}
@@ -3860,6 +3864,7 @@ $('campBtn').onclick=()=>{audio();sfxClick();loadProf();if(!PROF.done[MISSIONS[0
 
 /* ---------- screen effects (photosensitivity) ---------- */
 seg('fxSeg','EFEKTY EKRANU:',[[0,'PEŁNE'],[1,'OGRANICZONE'],[2,'WYŁĄCZONE']],()=>fxLevel,v=>{fxLevel=v;try{localStorage.setItem('armored-canyon-efekty',String(v))}catch(e){}});
+seg('gfxSeg','GRAFIKA:',[[true,'WEBGL2'],[false,'KLASYCZNA']],()=>gfxOn,v=>{gfxOn=v;try{localStorage.setItem('armored-canyon-webgl',v?'1':'0')}catch(e){}});
 (()=>{let seen=null;try{seen=localStorage.getItem('armored-canyon-epi')}catch(e){}const b=$('epiBan');if(!b)return;b.hidden=!!seen;
   const close=()=>{b.hidden=true;try{localStorage.setItem('armored-canyon-epi','1')}catch(e){}};
   $('epiOk').onclick=()=>{sfxClick();close()};$('epiLess').onclick=()=>{fxLevel=1;try{localStorage.setItem('armored-canyon-efekty','1')}catch(e){}seg('fxSeg','EFEKTY EKRANU:',[[0,'PEŁNE'],[1,'OGRANICZONE'],[2,'WYŁĄCZONE']],()=>fxLevel,v=>{fxLevel=v;try{localStorage.setItem('armored-canyon-efekty',String(v))}catch(e){}});sfxClick();close();toast(T('EFEKTY OGRANICZONE','EFFECTS REDUCED'))};
@@ -3938,11 +3943,209 @@ function sfxLose(){[392,330,262].forEach((f,i)=>setTimeout(()=>tone(f,f*.97,.42,
 
 syncSnd();
 /* ---------- loop ---------- */
+/* ---------- WebGL2 renderer: the 2D battlefield is uploaded as a texture and composited on the GPU
+   with dynamic lights, bloom, shockwaves, heat haze, gravity lensing and GPU embers.
+   Falls back to the plain 2D canvas when WebGL2 is unavailable, lost or switched off. ---------- */
+const GFX=(()=>{
+  const MAXL=600,MAXP=1400,NW=8;
+  let glc=null,gl=null,ok=false,dead=false,P=null,sceneTex=null,quad=null,lightVao=null,lightBuf=null,sparkVao=null,sparkBuf=null,fb=null,tw=0,th=0,shown=false,sized='';
+  const L=new Float32Array(MAXL*8),S=new Float32Array(MAXP*8),parts2=[],waves=[],seen=new WeakSet();let nL=0,chroma=0,lastT=0,emberT=0;
+  const VS=`#version 300 es
+  layout(location=0)in vec2 p;out vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+  const HEAD=`#version 300 es
+  precision highp float;in vec2 v;out vec4 o;`;
+  /* lights: additive soft discs; rgb = colour, a = heat for the haze */
+  const LVS=`#version 300 es
+  layout(location=0)in vec2 p;layout(location=1)in vec4 g;layout(location=2)in vec4 c;out vec2 q;out vec4 col;
+  void main(){q=p;col=c;gl_Position=vec4(g.xy*2.-1.+p*g.zw*2.,0.,1.);}`;
+  const LFS=`#version 300 es
+  precision mediump float;in vec2 q;in vec4 col;out vec4 o;
+  void main(){float d=clamp(1.-dot(q,q),0.,1.);o=col*d*d;}`;
+  /* embers: velocity-stretched quads */
+  const SVS=`#version 300 es
+  layout(location=0)in vec2 p;layout(location=1)in vec4 g;layout(location=2)in vec4 c;uniform vec2 res;uniform float wd;out vec2 q;out vec4 col;
+  void main(){q=p;col=c;vec2 a=g.xy,d=g.zw;float l=length(d);vec2 t=l>.001?d/l:vec2(1.,0.),n=vec2(-t.y,t.x);
+    vec2 px=a+t*p.x*(l*.5+wd)+n*p.y*wd;gl_Position=vec4(px/res*2.-1.,0.,1.);}`;
+  const SFS=`#version 300 es
+  precision mediump float;in vec2 q;in vec4 col;out vec4 o;
+  void main(){float d=clamp(1.-dot(q,q),0.,1.);o=vec4(col.rgb*col.a*d,1.);}`;
+  const BRIGHT=HEAD+`uniform sampler2D scene,light;
+  void main(){vec3 c=texture(scene,v).rgb;vec3 l=texture(light,v).rgb;
+    float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));
+    float m=clamp(max(l.r,max(l.g,l.b))*2.6,0.,1.);
+    float k=smoothstep(.58,.98,mx)*(.35+.65*smoothstep(.12,.6,mx-mn)+smoothstep(.86,1.,mn));
+    o=vec4(c*k*m,1.);}`;
+  const DOWN=HEAD+`uniform sampler2D tex;uniform vec2 px;
+  void main(){vec3 c=texture(tex,v).rgb*4.;
+    c+=texture(tex,v+px*vec2(-1,-1)).rgb+texture(tex,v+px*vec2(1,-1)).rgb+texture(tex,v+px*vec2(-1,1)).rgb+texture(tex,v+px*vec2(1,1)).rgb;
+    o=vec4(c/8.,1.);}`;
+  const UP=HEAD+`uniform sampler2D tex;uniform vec2 px;
+  void main(){vec3 c=texture(tex,v+px*vec2(-2,0)).rgb+texture(tex,v+px*vec2(2,0)).rgb+texture(tex,v+px*vec2(0,-2)).rgb+texture(tex,v+px*vec2(0,2)).rgb;
+    c+=2.*(texture(tex,v+px*vec2(-1,-1)).rgb+texture(tex,v+px*vec2(1,-1)).rgb+texture(tex,v+px*vec2(-1,1)).rgb+texture(tex,v+px*vec2(1,1)).rgb);
+    o=vec4(c/12.,1.);}`;
+  const COMP=HEAD+`uniform sampler2D scene,light,bloom;uniform vec2 res;uniform vec4 wv[${NW}];uniform float wk[${NW}];uniform vec4 hole;
+  uniform float time,haze,chroma,bloomK,lightK,sat,con;
+  void main(){vec2 fc=v*res,off=vec2(0.);float rim=0.;
+    for(int i=0;i<${NW};i++){if(wk[i]<=0.)continue;vec2 d=fc-wv[i].xy;float r=length(d),b=(r-wv[i].z)/wv[i].w;
+      if(abs(b)<1.){float s=(1.-b*b);off-=d/max(r,1.)*s*wk[i]*wv[i].w*.34*sin(b*3.14159+1.5708);rim+=s*s*wk[i];}}
+    if(hole.w>0.){vec2 d=fc-hole.xy;float r=length(d),R=hole.z;if(r<R*2.2){float f=(1.-r/(R*2.2));f*=f;float a=f*hole.w*2.6,cs=cos(a),sn=sin(a);
+      off+=mat2(cs,-sn,sn,cs)*d-d;off+=d/max(r,1.)*f*R*.55*hole.w;}}
+    vec4 l=texture(light,v);
+    float heat=clamp(texture(light,v-vec2(0.,26./res.y)).a*.7+l.a,0.,1.)*haze;
+    off+=vec2(sin(fc.y*.11+time*9.)+sin(fc.y*.047-time*5.3),sin(fc.x*.085+time*7.))*heat*res.y*.0017;
+    vec2 uv=v+off/res;
+    vec2 ca=(v-.5)*chroma*.007;
+    vec3 c=vec3(texture(scene,uv+ca).r,texture(scene,uv).g,texture(scene,uv-ca).b);
+    c+=c*l.rgb*lightK*(1.-.7*c)+l.rgb*l.rgb*.06*lightK;
+    vec3 bl=texture(bloom,uv).rgb*bloomK;c=1.-(1.-clamp(c,0.,1.))*(1.-clamp(bl,0.,1.));
+    c+=vec3(1.,.93,.8)*rim*.07;
+    float g=dot(c,vec3(.299,.587,.114));c=mix(vec3(g),c,sat);c=(c-.5)*con+.5;
+    vec2 e=(v-.5)*vec2(1.,.92);c*=1.-smoothstep(.34,.86,length(e))*.30;
+    o=vec4(c,1.);}`;
+
+  function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
+  function prog(vs,fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+    const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i).name.replace('[0]','');u[a]=gl.getUniformLocation(p,a)}return{p,u}}
+  function tex(w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,q]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,q);
+    if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);return t}
+  function target(w,h){const t=tex(w,h),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w,h}}
+  function instanced(data){const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data.byteLength,gl.DYNAMIC_DRAW);
+    for(const[i,o]of[[1,0],[2,16]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,o);gl.vertexAttribDivisor(i,1)}
+    return[vao,b]}
+  function build(){
+    P={light:prog(LVS,LFS),spark:prog(SVS,SFS),bright:prog(VS,BRIGHT),down:prog(VS,DOWN),up:prog(VS,UP),comp:prog(VS,COMP)};
+    quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    [lightVao,lightBuf]=instanced(L);[sparkVao,sparkBuf]=instanced(S);
+    sceneTex=tex();fb=null;tw=th=0;ok=true}
+  function init(){
+    if(dead||glc)return ok;
+    glc=document.createElement('canvas');glc.id='glfx';glc.setAttribute('aria-hidden','true');glc.style.cssText='position:absolute;pointer-events:none;display:none';
+    try{gl=glc.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});if(!gl){dead=true;return false}build()}
+    catch(e){console.warn('WebGL2 off:',e);dead=true;ok=false;return false}
+    glc.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;hide()});
+    glc.addEventListener('webglcontextrestored',()=>{try{build()}catch(e){dead=true}});
+    cv.after(glc);return true}
+  function hide(){if(!shown)return;shown=false;glc.style.display='none';cv.style.opacity=''}
+  function sizes(){
+    const w=cv.width,h=cv.height;if(w===tw&&h===th)return;tw=w;th=h;glc.width=w;glc.height=h;
+    if(fb)for(const t of[fb.light,...fb.e,...fb.u]){gl.deleteTexture(t.t);gl.deleteFramebuffer(t.f)}
+    const d=n=>[Math.max(1,w>>n),Math.max(1,h>>n)];
+    fb={light:target(...d(2)),e:[target(...d(1)),target(...d(2)),target(...d(3)),target(...d(4))],u:[target(...d(1)),target(...d(2)),target(...d(3))]}}
+
+  /* ---- world → light list ---- */
+  let k=1,ox=0,oy=0,flick=1;
+  const sxOf=x=>(x-ox)*k,syOf=y=>th-(y-oy)*k;
+  function light(x,y,r,col,i,heat=0){
+    if(nL>=MAXL||i<=.003&&heat<=0)return;const X=sxOf(x),Y=syOf(y),R=r*k;if(X<-R||X>tw+R||Y<-R||Y>th+R)return;
+    const o=nL++*8;L[o]=X/tw;L[o+1]=Y/th;L[o+2]=R/tw;L[o+3]=R/th;L[o+4]=col[0]*i;L[o+5]=col[1]*i;L[o+6]=col[2]*i;L[o+7]=heat}
+  function lineLight(x0,y0,x1,y1,r,col,i){const n=Math.min(60,Math.ceil(Math.hypot(x1-x0,y1-y0)/(r*.55)));for(let j=0;j<=n;j++)light(x0+(x1-x0)*j/n,y0+(y1-y0)*j/n,r,col,i)}
+  const WARM=[1,.55,.18],FIRE=[1,.42,.08],HOT=[1,.82,.5],RED=[1,.18,.12],CYAN=[.25,.95,1],GREEN=[.35,1,.45],ACID=[.5,.95,.12],PURPLE=[.65,.3,1],WHITE=[.85,.9,1];
+  const hex={};const rgbOf=c=>{if(hex[c])return hex[c];const m=/^#([0-9a-f]{6})$/i.exec(c||'');const n=m?parseInt(m[1],16):0xffc04a;return hex[c]=[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
+  function ember(x,y,vx,vy,life,col,grav=520){if(parts2.length<MAXP)parts2.push({x,y,vx,vy,t:0,life,col,grav})}
+  function burst(x,y,r,n,col){for(let i=0;i<n;i++){const a=Math.PI*(1+Math.random()),sp=(90+Math.random()*(200+r*5))*(Math.random()<.2?1.5:1);
+    ember(x+(Math.random()-.5)*r*.6,y-3,Math.cos(a)*sp,Math.sin(a)*sp*1.1,.45+Math.random()*(.6+r*.008),col)}}
+
+  function collect(dt,flashK,fx){
+    nL=0;flick=.86+.14*Math.sin(time*23)*Math.sin(time*7.3);
+    for(const e of explosions){const p=Math.min(1,e.t/e.dur),big=e.r>=26;
+      if(!seen.has(e)){seen.add(e);if(!e.dirt){if(fx>0){burst(e.x,e.y,e.r,Math.round((14+e.r*.9)*(.4+.6*fx)),Math.random()<.5?WARM:HOT);
+            if(e.r>=18)waves.push({x:e.x,y:e.y,r:e.r,t:0,dur:.45+e.r*.004,k:Math.min(1,.35+e.r/70)})}
+          if(e.r>=40)chroma=Math.max(chroma,Math.min(1,e.r/90))}}
+      if(e.dirt)continue;const a=Math.pow(1-p,1.4)*flashK;
+      light(e.x,e.y,e.r*(3.4+2*p),WARM,1.05*a,0);light(e.x,e.y,e.r*1.5,HOT,.6*a,big?(1-p)*.9:(1-p)*.4)}
+    for(const m of mush){const p=Math.min(1,m.t/m.dur),y=m.y-150*m.k*Math.min(1,p*1.8);
+      if(!seen.has(m)){seen.add(m);chroma=1;if(fx>0){waves.push({x:m.x,y:m.y-30,r:140,t:0,dur:1.3,k:1});burst(m.x,m.y,90,90,HOT)}}
+      const a=Math.pow(1-p,2.2)*(1-.85*Math.min(1,flash));light(m.x,y,520*m.k,WARM,.4*a*(.25+.75*flashK),0);light(m.x,y,190*m.k,HOT,.08*a*(.25+.75*flashK),a);light(m.x,m.y,240*m.k,FIRE,.3*a,a*.7)}
+    for(const f of fires){const a=Math.min(1,f.life/.8),y=groundAtX(f.x);light(f.x,y-10,70,FIRE,.34*a*flick,.55*a);
+      if(fx>0&&Math.random()<dt*2.2)ember(f.x+(Math.random()-.5)*14,y-8,(Math.random()-.5)*40+wind*4,-60-Math.random()*90,.8+Math.random(),WARM,-30)}
+    for(const x of fireSpots){const y=groundAtX(x);light(x,y-14,130,FIRE,.55*flick,.7);
+      if(fx>0&&Math.random()<dt*7)ember(x+(Math.random()-.5)*22,y-16,(Math.random()-.5)*30+wind*5,-50-Math.random()*80,.9+Math.random()*1.2,WARM,-25)}
+    for(const p of projectiles){if(p.drilling)continue;const id=p.w.id,nuke=p.w.nuke;const c=p.w.lavab?FIRE:id==='cryo'?CYAN:id==='nap'||id==='napalm'?FIRE:p.w.dirt?null:WARM;
+      if(c){light(p.x,p.y,nuke?150:52,c,.75,p.w.lavab?.5:0);if(fx>0&&Math.random()<dt*(p.w.lavab||p.w.rocket?34:14))ember(p.x,p.y,-p.vx*.12+(Math.random()-.5)*40,-p.vy*.12+(Math.random()-.5)*40,.25+Math.random()*.3,c,120)}}
+    if(phase==='nuke'&&nukeMissile&&!nukeMissile.boom)light(nukeMissile.x,nukeMissile.y+40,230,HOT,.9,.6);
+    for(const b of beams){const a=1-b.t/b.dur;lineLight(b.x0,b.y0,b.x1,b.y1,42,RED,.42*a);light(b.x1,b.y1,120,RED,a*flashK,a*.6);
+      if(fx>0&&b.t<.3&&Math.random()<dt*70)burst(b.x1,b.y1,8,2,HOT)}
+    let n=0;for(const p of parts){if(p.k!=='spark')continue;light(p.x,p.y,13,HOT,Math.min(1,p.life*2)*.8);if(++n>140)break}
+    for(const u of ufos){const c=u.st==='crash'?FIRE:CYAN;light(u.x,u.y+9*U,62*U,c,u.st==='crash'?.8:.42);
+      if(u.beam>0&&u.st!=='crash'){const g=groundAtX(u.x);lineLight(u.x,u.y+10*U,u.x,g,44*U,CYAN,.2*u.beam);light(u.x,g,95*U,CYAN,.5*u.beam)}}
+    for(const cr of crates){if(cr.x==null||cr.y==null)continue;const pu=POWERUPS[cr.k];light(cr.x,cr.y-13,44,rgbOf(pu&&pu.col),.3+.12*Math.sin(time*4+(cr.ph||0)))}
+    let hole=null;
+    for(const s of SPX){
+      if(s.k==='hole'){const g=Math.min(1,s.t/.35)*Math.max(0,Math.min(1,(s.dur-s.t)/.3));light(s.x,s.y,s.R*1.3,PURPLE,.7*g);light(s.x,s.y,44,WHITE,.6*g);hole={x:s.x,y:s.y,r:s.R*.55,g}}
+      else if(s.k==='beam'){const on=Math.min(1,s.t/.25)*Math.max(0,Math.min(1,(1.75-s.t)/.3));lineLight(s.x,s.gy-260,s.x,s.gy,52,CYAN,.24*on);light(s.x,s.gy,130,CYAN,.7*on)}
+      else if(s.k==='quake'){const q=Math.min(1,s.t/1.6),d=18+300*(1-Math.pow(1-q,3));for(const X of[s.x-d,s.x+d])if(X>0&&X<W)light(X,groundAtX(X),60,WARM,.4*(1-q))}
+      else if(s.k==='zap'){const a=1-s.t/.3;lineLight(s.x1,s.y1,s.x2!=null?s.x2:s.x1,s.y2!=null?s.y2:s.y1,30,CYAN,.6*a)}}
+    if(cannon){const c=cannonSrc();
+      if(cannon.st==='charge'){const ch=cannon.t/1.1;light(c.x,c.y,90+130*ch,GREEN,.9*ch,ch*.5);light(cannon.lx,cannon.ly,70,RED,.5)}
+      else if(cannon.st==='fire'){const a=(1-cannon.t/.7)*(.3+.7*flashK);lineLight(c.x,c.y,cannon.lx,cannon.ly,70,GREEN,.3*a);light(cannon.lx,cannon.ly,220,GREEN,a,a)}
+      else if(cannon.st==='aim')light(cannon.lx,cannon.ly,60,RED,.35+.15*Math.sin(time*10))}
+    if(poolKind==='lava'||poolKind==='acid'){const lava=poolKind==='lava';let run=0;
+      for(let x=4;x<W;x+=24){if(wv[x]>2){if(run%2===0){const y=disp[x]-wv[x];light(x,y,lava?95:70,lava?FIRE:ACID,(lava?.26:.16)*(.85+.15*Math.sin(time*2+x*.05)),lava?.34:0);
+              if(fx>0&&lava&&Math.random()<dt*.5)ember(x+(Math.random()-.5)*30,y,(Math.random()-.5)*30,-60-Math.random()*90,.9+Math.random(),WARM,40)}run++}else run=0}}
+    return hole}
+
+  function stepEmbers(dt){
+    let n=0;for(let i=parts2.length-1;i>=0;i--){const p=parts2[i];p.t+=dt;if(p.t>=p.life){parts2.splice(i,1);continue}
+      p.vy+=p.grav*dt;p.vx*=Math.pow(.45,dt);p.vx+=(p.grav<0?Math.sin(p.t*9+p.life*31)*90*dt:0);p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.grav>100&&p.x>=0&&p.x<W&&p.y>h[p.x|0]){p.vy*=-.35;p.vx*=.5;p.y=h[p.x|0]-1}
+      const o=n++*8,q=1-p.t/p.life,len=.022;S[o]=sxOf(p.x);S[o+1]=syOf(p.y);S[o+2]=p.vx*len*k;S[o+3]=-p.vy*len*k;
+      S[o+4]=p.col[0];S[o+5]=p.col[1]*(.45+.55*q);S[o+6]=p.col[2]*q;S[o+7]=Math.min(1,q*2.2)}
+    return n}
+
+  const WV=new Float32Array(NW*4),WK=new Float32Array(NW);
+  function pass(t,pr){gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.f:null);gl.viewport(0,0,t?t.w:tw,t?t.h:th);gl.useProgram(pr.p)}
+  function bind(unit,t,loc){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(loc,unit)}
+  function full(){gl.bindVertexArray(quadVao());gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+  const quadVao=()=>lightVao; /* attribute 0 of every VAO is the unit quad */
+  function sparksPass(t,pr,n,wd){gl.useProgram(pr.p);gl.uniform2f(pr.u.res,tw,th);gl.uniform1f(pr.u.wd,wd);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(sparkVao);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);gl.disable(gl.BLEND)}
+
+  function draw(){
+    if(!gfxOn||phase==='menu'||!cv.offsetWidth){if(shown)hide();lastT=0;return}
+    if(!glc&&!init())return;if(!ok||gl.isContextLost())return;
+    const now=performance.now(),dt=paused||adPause||hitStop>0?0:Math.min(.05,lastT?(now-lastT)/1000:0);lastT=now;
+    sizes();
+    const box=cv.offsetLeft+','+cv.offsetTop+','+cv.offsetWidth+','+cv.offsetHeight;
+    if(box!==sized){sized=box;glc.style.left=cv.offsetLeft+'px';glc.style.top=cv.offsetTop+'px';glc.style.width=cv.offsetWidth+'px';glc.style.height=cv.offsetHeight+'px'}
+    k=cam.s*cam.dpr;ox=cam.vx-SHK.x;oy=cam.vy-SHK.y;
+    /* photosensitivity setting: 0 full, 1 reduced, 2 off */
+    const fx=fxMul(),flashK=[1,.5,.12][fxLevel]??1;
+    if(dt){for(const w of waves)w.t+=dt;for(let i=waves.length-1;i>=0;i--)if(waves[i].t>=waves[i].dur)waves.splice(i,1);chroma=Math.max(0,chroma-dt*1.8)}
+    const hole=collect(dt,flashK,fx),nS=stepEmbers(dt),night=MAP.night||MAP.space||MAP.volcano;
+
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sceneTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+    if(nS){gl.bindBuffer(gl.ARRAY_BUFFER,sparkBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,S,0,nS*8)}
+
+    pass(fb.light,P.light);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    if(nL){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(lightVao);gl.bindBuffer(gl.ARRAY_BUFFER,lightBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,L,0,nL*8);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nL);gl.disable(gl.BLEND)}
+
+    pass(fb.e[0],P.bright);bind(0,sceneTex,P.bright.u.scene);bind(1,fb.light.t,P.bright.u.light);full();
+    if(nS)sparksPass(fb.e[0],P.spark,nS,3.2*cam.dpr);
+    for(let i=1;i<4;i++){const src=fb.e[i-1];pass(fb.e[i],P.down);bind(0,src.t,P.down.u.tex);gl.uniform2f(P.down.u.px,1/src.w,1/src.h);full()}
+    let low=fb.e[3];for(let i=2;i>=0;i--){pass(fb.u[i],P.up);bind(0,low.t,P.up.u.tex);gl.uniform2f(P.up.u.px,.5/low.w,.5/low.h);full();
+      gl.useProgram(P.down.p);bind(0,fb.e[i].t,P.down.u.tex);gl.uniform2f(P.down.u.px,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);full();gl.disable(gl.BLEND);low=fb.u[i]}
+
+    pass(null,P.comp);const u=P.comp.u;bind(0,sceneTex,u.scene);bind(1,fb.light.t,u.light);bind(2,fb.u[0].t,u.bloom);
+    WK.fill(0);waves.slice(-NW).forEach((w,i)=>{const q=w.t/w.dur,e=1-Math.pow(1-q,2.2);WV[i*4]=sxOf(w.x);WV[i*4+1]=syOf(w.y);WV[i*4+2]=(w.r*.5+w.r*4.6*e)*k;WV[i*4+3]=(14+w.r*.55*(.5+q))*k;WK[i]=w.k*(1-q)*fx});
+    gl.uniform4fv(u.wv,WV);gl.uniform1fv(u.wk,WK);gl.uniform2f(u.res,tw,th);gl.uniform1f(u.time,time%600);
+    if(hole)gl.uniform4f(u.hole,sxOf(hole.x),syOf(hole.y),hole.r*k,hole.g*fx);else gl.uniform4f(u.hole,0,0,1,0);
+    gl.uniform1f(u.haze,fx);gl.uniform1f(u.chroma,fxLevel===0?chroma:0);
+    gl.uniform1f(u.bloomK,[.7,.45,.25][fxLevel]??.7);gl.uniform1f(u.lightK,night?1.25:.85);
+    gl.uniform1f(u.sat,1.08);gl.uniform1f(u.con,1.04);full();
+    if(nS)sparksPass(null,P.spark,nS,1.7*cam.dpr);
+    if(!shown){shown=true;glc.style.display='block';cv.style.opacity='0'}
+  }
+  return{frame(){try{draw()}catch(e){console.warn('WebGL2 off:',e);dead=true;ok=false;if(glc)hide()}},
+    get active(){return shown},get supported(){return!dead},stats:()=>({lights:nL,embers:parts2.length,waves:waves.length})};
+})();
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   toastBusy-=dt;if(toastBusy<=0&&toastQ.length){showToast(toastQ.shift());toastBusy=1.45}
   musicFrame();
   if(phase!=='menu'){const hs=hitStop>0&&!paused;if(hs)hitStop-=dt;if(!paused&&!adPause&&!hs)update(dt);camUpdate(paused||adPause||hs?0:dt);render()}
+  GFX.frame();
   time+=dt;if(!$('title').hidden)drawTitleArt();
   hud();requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
