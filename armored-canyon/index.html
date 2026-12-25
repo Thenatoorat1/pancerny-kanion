@@ -521,8 +521,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--hazard);outline
 .sup .sp-p{grid-area:p;font-family:var(--f-disp);font-size:12px;color:var(--rust-d)}
 .sup.on{background:linear-gradient(#ffe28a,var(--hazard));box-shadow:0 0 0 3px #7af0ff}
 .sup[disabled]{opacity:.45;cursor:not-allowed}
-.cb-go{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.cb-go .bigbtn{min-width:0;flex:1}
+.cb-go{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px 4px 12px}
+.cb-go .bigbtn{min-width:0;min-height:86px;padding:8px 6px 6px;font-size:clamp(20px,2.6vw,28px);line-height:1.02}
+.cb-go .bigbtn span{display:block}.cb-go .bigbtn small{display:block;font-size:.55em;margin-top:2px}
+.cb-go .bigbtn.ws{background:linear-gradient(#6d7678,#4c5354 50%,#353a3b);box-shadow:0 0 0 4px #aab3b5,0 7px 0 4px var(--ink)}
+.cb-go .bigbtn.ws:active{box-shadow:0 0 0 4px #aab3b5,0 3px 0 4px var(--ink)}
+.cb-go .bigbtn.ws b{display:block;font-weight:400;font-size:1.25em;line-height:1}
 .hgbody{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:14px;width:min(1100px,100%);align-items:start}
 @media (max-width:820px){.hgbody{grid-template-columns:minmax(0,1fr)}}
 .hg-l{padding:12px;display:grid;gap:10px}
@@ -668,7 +672,7 @@ body{padding:0!important;overflow:hidden}
     </div>
 
     <div class="ov" id="title">
-      <div class="ver" id="verTag" data-nt>v1.8 CG · 25.12.2026</div>
+      <div class="ver" id="verTag" data-nt>v1.9 CG · 25.12.2026</div>
       <div class="hero"><div class="sign ol big">PANCERNY KANION</div><canvas id="titleArt" width="1440" height="630" aria-hidden="true"></canvas><div class="subsign">INWAZJA Z KSIĘŻYCA</div></div>
       <p class="tagline">Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.</p>
       <div class="epiban plate" id="epiBan" hidden><span class="epi-i" aria-hidden="true">⚠</span><p>Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.</p><div class="epi-b"><button class="pill ghost" id="epiMore">WIĘCEJ</button><button class="pill ghost" id="epiLess">OGRANICZ EFEKTY</button><button class="pill on" id="epiOk">ROZUMIEM</button></div></div>
@@ -3862,7 +3866,7 @@ function renderBrief(){const i=CAMP.sel,M=MISSIONS[i],P=PROF,b=starBits(M.id),ma
     <div class="cb-rw">${PROF.done[M.id]?T('Ukończona. Grając ponownie zdobywasz XP i kapsle za walkę oraz brakujące gwiazdki.','Completed. Replays still give XP and caps for the fight, plus any missing stars.'):T('Nagroda za pierwsze ukończenie: ','First clear reward: ')+(150+25*i)+' '+CAP+' · '+T('każda nowa gwiazdka: +30 ','each new star: +30 ')+CAP}</div>
     <div class="cb-sup"><div class="cb-sh">${T('ZAOPATRZENIE NA MISJĘ','MISSION SUPPLIES')} <small>${T('działa od pierwszej tury, przepada po misji','works from turn one, lost after the mission')}</small></div><div class="supgrid">${sups.map(([k,pr,lv])=>{const lk=lv>P.lvl,on=campSup.has(k),poor=!on&&P.caps-cost<pr;
       return`<button class="sup${on?' on':''}${lk?' lk':''}" data-sup="${k}"${lk||poor?' disabled':''} title="${esc(T(SUP_DESC[k][0],SUP_DESC[k][1]))}"><canvas width="56" height="56" data-pu="${k}"></canvas><span class="sp-n">${esc(puName(k))}</span><span class="sp-d">${lk?'🔒 '+T('POZIOM ','LEVEL ')+lv:esc(T(SUP_DESC[k][0],SUP_DESC[k][1]))}</span><span class="sp-p">${on?'✓ ':''}${pr} ${CAP}</span></button>`}).join('')}</div></div>
-    <div class="cb-go"><button class="pill ghost" id="cbHangar">${T('WARSZTAT ⚙','WORKSHOP ⚙')}</button><button class="bigbtn" id="cbGo"><span class="ol s">${T('DO BOJU','TO BATTLE')}${cost?' · −'+cost:''} ▶</span></button></div>`;
+    <div class="cb-go"><button class="bigbtn ws" id="cbHangar"><span class="ol s"><b aria-hidden="true">⚙</b>${T('WARSZTAT','WORKSHOP')}</span></button><button class="bigbtn" id="cbGo"><span class="ol s">${T('DO<br>BOJU','TO<br>BATTLE')} ▶${cost?'<small>−'+cost+'</small>':''}</span></button></div>`;
   drawThumb($('cbThumb'),map);
   $('campBrief').querySelectorAll('canvas[data-ek]').forEach(cn=>{const e=M.en[+cn.dataset.ek];avatar(cn,{...e.look,alien:true})});
   $('campBrief').querySelectorAll('canvas[data-pu]').forEach(cn=>{const c=cn.getContext('2d');c.clearRect(0,0,56,56);puIcon(c,cn.dataset.pu,28,28,20)});
