@@ -668,7 +668,7 @@ body{padding:0!important;overflow:hidden}
     </div>
 
     <div class="ov" id="title">
-      <div class="ver" id="verTag" data-nt>v1.6 CG · 23.12.2026</div>
+      <div class="ver" id="verTag" data-nt>v1.7 CG · 25.12.2026</div>
       <div class="hero"><div class="sign ol big">PANCERNY KANION</div><canvas id="titleArt" width="1440" height="630" aria-hidden="true"></canvas><div class="subsign">INWAZJA Z KSIĘŻYCA</div></div>
       <p class="tagline">Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.</p>
       <div class="epiban plate" id="epiBan" hidden><span class="epi-i" aria-hidden="true">⚠</span><p>Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.</p><div class="epi-b"><button class="pill ghost" id="epiMore">WIĘCEJ</button><button class="pill ghost" id="epiLess">OGRANICZ EFEKTY</button><button class="pill on" id="epiOk">ROZUMIEM</button></div></div>
@@ -1344,7 +1344,7 @@ function artDeco(c,d,y){
   sprite(c,n,d.x,y+1,size*(.9+d.r*.25),{tilt:n==='sign'?0:slopeAt(d.x),flip:d.r<.5,sink:3});return true}
 function artFlora(c,f,y){
   if(!artOk(f.k))return false;
-  if(f.k==='crystal'){c.save();c.globalAlpha=.16*(.6+.4*Math.sin(time*2+f.x));c.fillStyle='#7af0ff';c.beginPath();c.arc(f.x,y-16,28,0,7);c.fill();c.restore()}
+  if(f.k==='crystal'&&!TC.build){c.save();c.globalAlpha=.16*(.6+.4*Math.sin(time*2+f.x));c.fillStyle='#7af0ff';c.beginPath();c.arc(f.x,y-16,28,0,7);c.fill();c.restore()}
   sprite(c,f.k,f.x,y+2,-FLORA_SIZE[f.k]*f.s,{flip:f.f<0,sink:4,tilt:slopeAt(f.x)*.35});return true}
 function artBody(c,b){
   const n=b.kind==='boulder'?(MAP.snow?'b_winter':MAP.volcano?'b_volcano':MAP.space||MAP.night||MAP.acid?'b_moon':'b_waste'):'b_'+b.kind;
@@ -1400,8 +1400,8 @@ function drawTerrain(c){
   surfPath(c,190);c.strokeStyle=MAP.stripe;c.lineWidth=26;c.stroke();
   surfPath(c,177.0);c.strokeStyle='rgba(255,255,255,.13)';c.lineWidth=2;c.stroke();surfPath(c,203.0);c.strokeStyle='rgba(0,0,0,.2)';c.lineWidth=2.5;c.stroke();
   c.globalAlpha=1;if(!art){c.fillStyle=terrTex(c);c.globalAlpha=.6;c.fillRect(0,minY-4,W,H-minY+8);c.globalAlpha=1}
-  if(MAP.cracks){c.save();c.globalCompositeOperation='lighter';c.setLineDash([22,30,8,40]);c.lineCap='round';for(const[o,w]of[[64,2.6],[128,2],[205,1.6]]){surfPath(c,o);c.strokeStyle=`rgba(255,${100+o*.2|0},30,${.45+.15*Math.sin(time*1.7+o)})`;c.lineWidth=w;c.stroke();c.strokeStyle='rgba(255,90,20,.12)';c.lineWidth=w*4;c.stroke()}c.restore()}
-  for(const sc of SCORCH){const R=sc.r*1.35,g=c.createRadialGradient(sc.x,sc.y,sc.r*.2,sc.x,sc.y,R);g.addColorStop(0,'rgba(18,10,6,.62)');g.addColorStop(.6,'rgba(30,16,8,.38)');g.addColorStop(1,'rgba(30,16,8,0)');c.fillStyle=g;c.fillRect(sc.x-R,sc.y-R,R*2,R*2);const age=time-sc.t0;if(age<4&&age>=0){const a=(1-age/4)*.7;c.save();c.globalCompositeOperation='lighter';const e=c.createRadialGradient(sc.x,sc.y,sc.r*.75,sc.x,sc.y,sc.r*1.05);e.addColorStop(0,'rgba(255,120,30,0)');e.addColorStop(.6,`rgba(255,110,30,${a})`);e.addColorStop(1,'rgba(255,80,20,0)');c.fillStyle=e;c.fillRect(sc.x-R,sc.y-R,R*2,R*2);for(let q=0;q<6;q++){const an=q*1.047+sc.r,fl=.5+.5*Math.sin(time*9+q*2);c.fillStyle=`rgba(255,${150+q*12},60,${a*fl})`;c.beginPath();c.arc(sc.x+Math.cos(an)*sc.r*.92,sc.y+Math.sin(an)*sc.r*.92,1.6,0,7);c.fill()}c.restore()}}
+  if(MAP.cracks&&!TC.build){c.save();c.globalCompositeOperation='lighter';c.setLineDash([22,30,8,40]);c.lineCap='round';for(const[o,w]of[[64,2.6],[128,2],[205,1.6]]){surfPath(c,o);c.strokeStyle=`rgba(255,${100+o*.2|0},30,${.45+.15*Math.sin(time*1.7+o)})`;c.lineWidth=w;c.stroke();c.strokeStyle='rgba(255,90,20,.12)';c.lineWidth=w*4;c.stroke()}c.restore()}
+  for(const sc of SCORCH){const R=sc.r*1.35,g=c.createRadialGradient(sc.x,sc.y,sc.r*.2,sc.x,sc.y,R);g.addColorStop(0,'rgba(18,10,6,.62)');g.addColorStop(.6,'rgba(30,16,8,.38)');g.addColorStop(1,'rgba(30,16,8,0)');c.fillStyle=g;c.fillRect(sc.x-R,sc.y-R,R*2,R*2);const age=time-sc.t0;if(!TC.build&&age<4&&age>=0){const a=(1-age/4)*.7;c.save();c.globalCompositeOperation='lighter';const e=c.createRadialGradient(sc.x,sc.y,sc.r*.75,sc.x,sc.y,sc.r*1.05);e.addColorStop(0,'rgba(255,120,30,0)');e.addColorStop(.6,`rgba(255,110,30,${a})`);e.addColorStop(1,'rgba(255,80,20,0)');c.fillStyle=e;c.fillRect(sc.x-R,sc.y-R,R*2,R*2);for(let q=0;q<6;q++){const an=q*1.047+sc.r,fl=.5+.5*Math.sin(time*9+q*2);c.fillStyle=`rgba(255,${150+q*12},60,${a*fl})`;c.beginPath();c.arc(sc.x+Math.cos(an)*sc.r*.92,sc.y+Math.sin(an)*sc.r*.92,1.6,0,7);c.fill()}c.restore()}}
   for(const[o,a]of[[150,.10],[240,.14],[340,.18]]){surfPath(c,o);c.lineTo(W+10,H+10);c.lineTo(-10,H+10);c.closePath();c.fillStyle=`rgba(0,0,0,${a})`;c.fill()}
   for(const b of buildings){for(let wy=b.top+26;wy<H-20;wy+=34)for(let wx=b.x0+14;wx<b.x1-22;wx+=30){const top=Math.min(disp[clamp(wx|0,0,W-1)],disp[clamp((wx+12)|0,0,W-1)]);
     if(wy>top+14){c.fillStyle='rgba(0,0,0,.55)';c.fillRect(wx,wy,12,16);if(art){c.fillStyle='rgba(225,210,185,.38)';c.fillRect(wx-2,wy+16,16,2.5);c.fillStyle='rgba(0,0,0,.45)';c.fillRect(wx-1,wy-2.5,14,2.5);c.fillStyle='rgba(225,210,185,.16)';if((wx+wy)%3)c.fillRect(wx+5,wy,1.5,16);c.fillRect(wx,wy+6,12,1.2)}if(MAP.night&&((wx*7+wy)%13)<2){c.fillStyle='rgba(255,180,80,.55)';c.fillRect(wx+2,wy+2,8,12)}}}}
@@ -1418,7 +1418,7 @@ function drawTerrain(c){
   surfPath(c,2.5);c.strokeStyle='rgba(255,255,255,.30)';c.lineWidth=2.5;c.stroke();
   c.restore();
   surfPath(c,0);c.strokeStyle=MAP.outline;c.lineWidth=5;c.lineCap='round';c.stroke();
-  drawSurfaceDetail(c);
+  if(!TC.build)drawSurfaceDetail(c);
   for(const d of decos)if(grass[d.x])drawDeco(c,d,disp[d.x]+1);
   {let x0=0;while(x0<W){if(!ice[x0]){x0++;continue}let x1=x0;while(x1<W&&ice[x1])x1++;
     c.fillStyle='rgba(190,225,245,.9)';c.beginPath();c.moveTo(x0,disp[x0]);for(let x=x0;x<x1;x+=2)c.lineTo(x,disp[x]);c.lineTo(x1-1,disp[x1-1]+10);c.lineTo(x0,disp[x0]+10);c.closePath();c.fill();
@@ -1426,6 +1426,39 @@ function drawTerrain(c){
     c.strokeStyle='rgba(90,140,170,.7)';c.lineWidth=1.3;c.beginPath();for(let x=x0+12;x<x1-8;x+=23){c.moveTo(x,disp[x]+1);c.lineTo(x+7,disp[x]+8);c.lineTo(x+13,disp[x]+3)}c.stroke();x0=x1}}
   for(const f of flora)if(grass[f.x]&&!ice[f.x])drawFlora(c,f,disp[f.x]);
 }
+/* ---------- terrain cache: the ground is painted once into its own canvas and copied each frame.
+   It is repainted only when the ground changes or the camera leaves the painted area / changes zoom. ---------- */
+const TC={cv:document.createElement('canvas'),key:'',build:false,res:0,last:0,x0:0,y0:0,x1:0,y1:0};
+TC.ctx=TC.cv.getContext('2d');
+function terrKey(){let h=0;for(let x=0;x<W;x++)h=(Math.imul(h,31)+(disp[x]*4|0)+(grass[x]?7919:0)+(ice[x]?104729:0))|0;
+  let art=0;for(const n in ART)if(artOk(n))art++;
+  const sc=SCORCH.length?SCORCH[SCORCH.length-1]:null;
+  return [MAP.id,W,H,h,art,decos.length,flora.length,buildings.length,SCORCH.length,sc?sc.x+','+sc.y+','+sc.t0:''].join('|')}
+function drawTerrainCached(c,sx,sy){
+  const cs=cam.s*cam.dpr,zooming=Math.abs(cs-TC.last)>cs*1e-4;TC.last=cs;
+  let minY=H;for(let x=0;x<W;x+=4)if(disp[x]<minY)minY=disp[x];
+  const top=minY-150,vx0=Math.max(-20,cam.vx-24),vx1=Math.min(W+20,cam.vx+cam.vw+24),vy0=Math.max(top,cam.vy-24),vy1=Math.min(H+14,cam.vy+cam.vh+24);
+  const key=terrKey(),ratio=TC.res?cs/TC.res:0;
+  if(key!==TC.key||ratio<.85||ratio>1.06||(!zooming&&Math.abs(ratio-1)>1e-3)||vx0<TC.x0||vx1>TC.x1||vy0<TC.y0||vy1>TC.y1){
+    const mx=cam.vw*.15,my=cam.vh*.15;TC.key=key;TC.res=cs;
+    TC.x0=Math.max(-20,vx0-mx);TC.x1=Math.min(W+20,vx1+mx);TC.y0=Math.max(top,vy0-my);TC.y1=Math.min(H+14,vy1+my);
+    const w=Math.max(1,Math.ceil((TC.x1-TC.x0)*cs)),h=Math.max(1,Math.ceil((TC.y1-TC.y0)*cs));
+    if(TC.cv.width!==w||TC.cv.height!==h){TC.cv.width=w;TC.cv.height=h}
+    const q=TC.ctx;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,w,h);q.setTransform(cs,0,0,cs,-TC.x0*cs,-TC.y0*cs);
+    TC.build=true;q.save();try{drawTerrain(q)}finally{q.restore();TC.build=false}}
+  const k=cs/TC.res;c.save();c.setTransform(1,0,0,1,0,0);
+  c.drawImage(TC.cv,Math.round((TC.x0-cam.vx+sx)*cs),Math.round((TC.y0-cam.vy+sy)*cs),Math.round(TC.cv.width*k),Math.round(TC.cv.height*k));c.restore();
+  drawTerrainLive(c)}
+/* the few things on the ground that move: lava cracks, fresh scorch glow, grass sway, crystal glow */
+function drawTerrainLive(c){
+  const hot=SCORCH.filter(sc=>{const a=time-sc.t0;return a>=0&&a<4});
+  if(MAP.cracks||hot.length){c.save();surfPath(c,0);c.lineTo(W+10,H+10);c.lineTo(-10,H+10);c.closePath();c.clip();c.globalCompositeOperation='lighter';
+    for(const sc of hot){const R=sc.r*1.35,a=(1-(time-sc.t0)/4)*.7,e=c.createRadialGradient(sc.x,sc.y,sc.r*.75,sc.x,sc.y,sc.r*1.05);e.addColorStop(0,'rgba(255,120,30,0)');e.addColorStop(.6,`rgba(255,110,30,${a})`);e.addColorStop(1,'rgba(255,80,20,0)');c.fillStyle=e;c.fillRect(sc.x-R,sc.y-R,R*2,R*2)}
+    if(MAP.cracks){c.setLineDash([22,30,8,40]);c.lineCap='round';c.lineJoin='round';for(const[o,w]of[[64,2.6],[128,2],[205,1.6]]){surfPath(c,o);c.strokeStyle=`rgba(255,${100+o*.2|0},30,${.45+.15*Math.sin(time*1.7+o)})`;c.lineWidth=w;c.stroke();c.strokeStyle='rgba(255,90,20,.12)';c.lineWidth=w*4;c.stroke()}}
+    c.restore()}
+  c.save();drawSurfaceDetail(c);
+  for(const f of flora)if(f.k==='crystal'&&grass[f.x]&&!ice[f.x]){c.globalAlpha=.16*(.6+.4*Math.sin(time*2+f.x));c.fillStyle='#7af0ff';c.beginPath();c.arc(f.x,disp[f.x]-14,28,0,7);c.fill()}
+  c.restore()}
 function drawFlora(c,f,y){
   if(artFlora(c,f,y))return;
   c.save();c.translate(f.x,y+2);c.scale(f.s*f.f,f.s);c.lineJoin='round';c.lineCap='round';c.strokeStyle=INK;c.lineWidth=2.5;
@@ -3032,7 +3065,15 @@ function drawWeatherFront(c){
 /* ---------- camera ---------- */
 const cam={x:720,y:405,z:1,tx:null,ty:null,tz:null,tt:0,fast:0,manual:false,cw:1,ch:1,dpr:1,s:1,vx:0,vy:0,vw:1440,vh:810};
 const Z_MAX=4;let intro=null;const zMin=()=>Math.min(1,(cam.cw/W)/sFit());
-function fitCanvas(){const cw=cv.clientWidth||1,ch=cv.clientHeight||1,dpr=Math.min(2,window.devicePixelRatio||1);
+/* If the game runs below about 36 fps, draw it at a lower resolution. If that does not help
+   (e.g. the phone is in 30 Hz power saving mode) the sharp picture comes back. */
+const PERF={cap:2,n:0,sum:0,before:0,done:false};
+function perfTick(ms){if(PERF.done||paused||adPause||ms>250||document.hidden)return;PERF.sum+=ms;if(++PERF.n<90)return;
+  const avg=PERF.sum/PERF.n;PERF.n=PERF.sum=0;const now=Math.min(PERF.cap,window.devicePixelRatio||1);
+  if(PERF.before&&avg>PERF.before.avg*.92){PERF.cap=PERF.before.cap;PERF.done=true;return}
+  if(avg<28||now<=1){PERF.before=0;return}
+  PERF.before={avg,cap:PERF.cap};PERF.cap=Math.max(1,now>1.5?1.5:now>1.25?1.25:1)}
+function fitCanvas(){const cw=cv.clientWidth||1,ch=cv.clientHeight||1,dpr=Math.min(PERF.cap,window.devicePixelRatio||1);
   if(cw!==cam.cw||ch!==cam.ch||dpr!==cam.dpr){cam.cw=cw;cam.ch=ch;cam.dpr=dpr;cv.width=Math.max(1,Math.round(cw*dpr));cv.height=Math.max(1,Math.round(ch*dpr))}}
 const sFit=()=>Math.max(cam.cw/W,cam.ch/H);
 function camClamp(){cam.z=clamp(cam.z,zMin(),Z_MAX);const s=sFit()*cam.z,vw=cam.cw/s,vh=cam.ch/s;
@@ -3066,7 +3107,7 @@ function render(){
   if(trail.length>2&&!evOn('fog')){ctx.save();ctx.setLineDash([2,9]);ctx.lineCap='round';ctx.lineWidth=3;ctx.strokeStyle='rgba(233,223,198,.6)';ctx.beginPath();ctx.moveTo(trail[0],trail[1]);for(let i=2;i<trail.length;i+=2)ctx.lineTo(trail[i],trail[i+1]);ctx.stroke();ctx.restore()}
   drawPlats(ctx,false);
   drawBodies(ctx);
-  drawTerrain(ctx);
+  drawTerrainCached(ctx,sx,sy);
   drawZones(ctx);
   drawPlats(ctx,true);
   for(const fx of fireSpots)drawFire(ctx,{x:fx,life:2,ph:fx});
@@ -4183,7 +4224,7 @@ const GFX=(()=>{
     get active(){return shown},get supported(){return!dead},stats:()=>({lights:nL,embers:parts2.length,waves:waves.length})};
 })();
 let last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);if(phase!=='menu')perfTick(now-last);last=now;
   toastBusy-=dt;if(toastBusy<=0&&toastQ.length){showToast(toastQ.shift());toastBusy=1.45}
   musicFrame();
   if(phase!=='menu'){const hs=hitStop>0&&!paused;if(hs)hitStop-=dt;if(!paused&&!adPause&&!hs)update(dt);camUpdate(paused||adPause||hs?0:dt);render()}
