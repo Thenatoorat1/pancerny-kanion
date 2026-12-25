@@ -1,4 +1,4 @@
-# Armored Canyon – wersja testowa (v2.1)
+# Armored Canyon – wersja testowa (v2.2)
 
 Wersja kosmiczna gry (kampania „Inwazja z Księżyca”, UFO, mapa Księżyc), przygotowana pod CrazyGames.
 Ten folder to kopia do testów na GitHub Pages: **bez SDK CrazyGames i bez reklam**, z trybem offline.

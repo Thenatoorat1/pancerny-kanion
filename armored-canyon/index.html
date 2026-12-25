@@ -766,6 +766,13 @@ body{padding:0!important;overflow:hidden}
 .sp-rank{width:min(100%,380px);padding:8px 14px;font-family:var(--f-disp);color:var(--bone)}.sp-rank ol{margin:0;padding-left:26px;text-align:left}.sp-rank li b{float:right;color:#f0b92b}
 /*/RETCSS*/
 
+/* iPhone: keep menus below the Dynamic Island; in the home-screen app iOS makes the fixed layer too short, so use the full screen height */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+.game .stage.ov-open{margin-top:var(--sat);margin-bottom:var(--sab)}
+.stage.ov-open .ver{padding-top:0}
+.game:not(.playing){background:#16171d}
+.game .sndico.top{top:calc(10px + var(--sat))}.game .toplang{top:calc(14px + var(--sat))}
+@media (display-mode:standalone) and (orientation:portrait){.game{bottom:auto;height:100vh}}
 </style>
 
 <div class="game"><div class="adblock" id="adBlock" hidden></div><button class="sndico top" id="sndTop" aria-label="Dźwięk"></button><div class="langsel toplang" id="topLang" data-nt><button class="pill ghost" data-lang="pl" title="Polski">PL</button><button class="pill ghost" data-lang="en" title="English">EN</button></div>
@@ -790,7 +797,7 @@ body{padding:0!important;overflow:hidden}
     </div>
 
     <div class="ov" id="title">
-      <div class="ver" id="verTag" data-nt>v2.1 CG · 25.12.2026</div>
+      <div class="ver" id="verTag" data-nt>v2.2 CG · 25.12.2026</div>
       <div class="hero"><div class="sign ol big">PANCERNY KANION</div><canvas id="titleArt" width="1440" height="630" aria-hidden="true"></canvas><div class="subsign">INWAZJA Z KSIĘŻYCA</div></div>
       <p class="tagline">Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.</p>
       <div class="epiban plate" id="epiBan" hidden><span class="epi-i" aria-hidden="true">⚠</span><p>Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.</p><div class="epi-b"><button class="pill ghost" id="epiMore">WIĘCEJ</button><button class="pill ghost" id="epiLess">OGRANICZ EFEKTY</button><button class="pill on" id="epiOk">ROZUMIEM</button></div></div>
@@ -4635,7 +4642,7 @@ function waveRound(){const n=SP.wave,cnt=Math.min(3,1+Math.floor((n-1)/3)),hp=(c
   p.hp=Math.min(p.st.maxHp,SP.hp==null?p.st.maxHp:SP.hp+25+SP.bonusHp);SP.bonusHp=0;
   if(SP.shield){p.shield=50;SP.shield=false}if(SP.dbl){p.dbl=true;SP.dbl=false}
   toast(T('FALA ','WAVE ')+n)}
-function wavesSend(){const P=spStats(),n=SP.done||0;if(n>(P.st.sent||0)){P.st.sent=n;saveProf();rkSend('waves',n)}}
+function wavesSend(){const P=spStats(),n=SP.done||0;if(n>(P.st.sent||0))rkSend('waves',n).then(ok=>{if(ok){P.st.sent=Math.max(P.st.sent||0,n);saveProf()}})}
 function wavesFinish(){const p=SP.p,win=!!SP.winner&&SP.winner.team===0&&p.alive,P=spStats();
   if(win){const n=SP.wave;SP.hp=p.hp;SP.done=n;syncInv();P.st.wave=Math.max(P.st.wave||0,n);const r=spReward(40+10*n,30+10*n);medalCheck();
     const pick=[...PERKS].sort(()=>Math.random()-.5).slice(0,3);
@@ -4653,8 +4660,8 @@ function wavesFinish(){const p=SP.p,win=!!SP.winner&&SP.winner.team===0&&p.alive
 /* 6. shared ranking (Firebase Firestore, same project as the first game); one collection, one sort field */
 const RK={url:'https://firestore.googleapis.com/v1/projects/pancerny-kanion/databases/(default)/documents',key:'AIzaSyD94iINKYZLF7OuuYs9yM8-s3vGHaLTjHw',col:'canyon_scores'};
 const rkBase=board=>board==='waves'?0:dayNum(dayStr())*1e6;
-async function rkSend(board,score){if(!(score>0))return;const int=v=>({integerValue:String(Math.round(v))}),str=v=>({stringValue:String(v)});
-  try{await fetch(`${RK.url}/${RK.col}?key=${RK.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:str(profName().slice(0,12)),score:int(score),rank:int(rkBase(board)+score),board:str(board),date:str(dayStr()),cid:str(Date.now().toString(36)+Math.random().toString(36).slice(2,7))}})})}catch(e){}}
+async function rkSend(board,score){if(!(score>0))return false;const int=v=>({integerValue:String(Math.round(v))}),str=v=>({stringValue:String(v)});
+  try{return(await fetch(`${RK.url}/${RK.col}?key=${RK.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:str(profName().slice(0,12)),score:int(score),rank:int(rkBase(board)+score),board:str(board),date:str(dayStr()),cid:str(Date.now().toString(36)+Math.random().toString(36).slice(2,7))}})})).ok}catch(e){return false}}
 async function rkTop(board){const lim=(op,v)=>({fieldFilter:{field:{fieldPath:'rank'},op,value:{integerValue:String(v)}}}),b=rkBase(board);
   const r=await fetch(`${RK.url}:runQuery?key=${RK.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:RK.col}],where:{compositeFilter:{op:'AND',filters:[lim('GREATER_THAN',b),lim('LESS_THAN',b+1e6)]}},orderBy:[{field:{fieldPath:'rank'},direction:'DESCENDING'}],limit:8}})});
   if(!r.ok)throw new Error(r.status);const j=await r.json();return(Array.isArray(j)?j:[]).filter(x=>x.document).map(x=>({name:String(x.document.fields.name?.stringValue||'?').slice(0,12),score:+(x.document.fields.score?.integerValue||0)}))}
