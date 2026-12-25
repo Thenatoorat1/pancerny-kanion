@@ -648,6 +648,95 @@ body{padding:0!important;overflow:hidden}
 .stage.menu-open .ov:not([hidden]){flex:0 0 auto;min-height:100%;box-sizing:border-box;justify-content:safe center}
 .toplang{top:14px}
 @media (prefers-reduced-motion:reduce){.toast.show{animation-duration:.01s}.pc{transition:none}}
+/* ===== screens that fit (see uiFit) ===== */
+.uihide{display:none!important}
+.uitabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex:none}
+.uitabs .pill{min-width:92px}
+.uipager{display:flex;align-items:center;justify-content:center;gap:12px;flex:none;grid-column:1/-1;font-family:var(--f-disp);font-size:14px;color:var(--bone)}
+.uipager .pill{min-width:52px;min-height:34px}
+.ov.ui-zoom>*:not(.sprev):not(.hsmodal){zoom:var(--uz)}
+.stage .ov.ui-tight:not([hidden]){gap:8px;padding:8px 10px}
+.ov.ui-tight{min-height:0!important}
+.stage.menu-open .ov.ui-tight:not([hidden]){min-height:100%!important}
+.ov.ui-tight .scrhead{gap:6px 10px}
+.ov.ui-tight .pane{box-sizing:border-box}
+.ov.ui-tight .scrhead .sign,.ov.ui-tight>.sign{margin-block:4px;padding:6px 14px 4px;font-size:clamp(17px,4.6vw,28px)}
+.ov.ui-tight .scrhead .bigbtn{font-size:15px;padding:7px 10px 5px}
+.ov.ui-tight .sec h3{margin-block:0 6px}
+.ov.ui-tight .shead .note,.ov.ui-tight #keyHint,.ov.ui-tight .mapc .md{display:none}
+.ov .pane.uicols{display:block;column-fill:auto;overflow:hidden;box-sizing:border-box}
+.ov .pane.uicols>*{margin-block:0 10px}.pane.uicols tr,.pane.uicols .credit{break-inside:avoid}
+.ov .optgrid.uicols{display:block}
+#pause .tabs{max-width:100%}
+.ov.ui-tight .tabs{gap:4px}.ov.ui-tight .tabs .pill{font-size:12px;padding:6px 7px 4px}
+/* title */
+#title.ui-tight .tagline{display:none}
+#title.ui-tight .epiban{padding:6px 10px;gap:6px}#title.ui-tight .epiban p{font-size:12px;line-height:1.25}
+#title.ui-tight .titlenav{gap:10px}#title.ui-tight .tn-opts{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+#title.ui-tight .tn-opts .pill{min-width:0;font-size:13px;padding:7px 10px 5px}
+#title.ui-tight .tn-opts .bigbtn{min-width:0}
+#title.ui-tight .tn-main{gap:4px;width:100%}
+.hsm-box.ui-small .hsnote{display:none}.hsm-box.ui-small .hs li{padding:3px 8px}.hsm-box.ui-small .hs .hd{font-size:11.5px}
+/* setup */
+#setup.ui-tight .maps{gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#setup.ui-tight .optgrid{gap:8px 12px;padding:10px}
+/* workshop before a battle: one crew at a time */
+#garage.ui-one .slottabs{display:flex}
+#garage.ui-one .slot:not(.act){display:none}
+#garage.ui-one .slots{grid-template-columns:minmax(0,460px);justify-content:center}
+#garage.ui-one .slot canvas{max-height:24vh;width:auto;max-width:100%;justify-self:center;align-self:center}
+#garage.ui-2col .slots{grid-template-columns:minmax(0,760px)}
+#garage.ui-2col .slot.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3px 12px;align-content:start;align-items:center}
+#garage.ui-2col .slot.act>*{grid-column:1}#garage.ui-2col .slot.act>.tmtag{grid-column:1/-1}
+#garage.ui-2col .slot.act>input{grid-row:1}#garage.ui-2col .slot.act>canvas{grid-row:2/span 4;max-height:30vh}
+#garage.ui-2col .slot.act>.stats{grid-row:6/span 2;align-self:start}#garage.ui-2col .slot.act>[id^="ty"]{grid-row:8}
+#garage.ui-2col .slot.act>.opt{grid-column:2;grid-row:1}
+#garage.ui-2col .slot.act>.opt~.opt{grid-row:2/span 2}
+#garage.ui-2col .slot.act>.opt~.opt~.opt{grid-row:4/span 2}
+#garage.ui-2col .slot.act>.opt~.opt~.opt~.opt{grid-row:6}
+#garage.ui-2col .slot.act>.opt~.opt~.opt~.opt~.opt{grid-row:7/span 2}
+#garage.ui-2col .slot.act>button.pill[data-reroll]{grid-column:2;grid-row:3}
+/* campaign */
+#camp.ui-tight .cprof{padding:5px 10px;gap:8px}#camp.ui-tight .cprof .lvlb.big{width:38px;height:38px;font-size:17px}#camp.ui-tight .cprof .capsbox{padding:4px 8px}#camp.ui-tight .cprof .capn{font-size:20px}#camp.ui-tight .cprof .capl{display:none}
+#camp.ui-tight .csec{padding:8px 10px 16px}#camp.ui-tight .cs-h{margin-bottom:6px}
+#camp.ui-tight .cbrief{gap:7px}#camp.ui-tight .cb-br{font-size:14px}#camp.ui-tight .cb-top canvas{width:96px;height:54px}
+#camp.ui-tight .cb-obj li{font-size:13px}#camp.ui-tight .cb-rw{font-size:12px}
+#camp.ui-tight .cb-go{padding-bottom:8px}#camp.ui-tight .cb-go .bigbtn{min-height:58px;font-size:18px}#camp.ui-tight .cb-go .bigbtn.ws b{display:inline;margin-right:4px}
+#camp.ui-tight .sup .sp-d{font-size:11px}
+#camp.ui-2col .cbrief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-content:start}
+#camp.ui-2col .cb-go,#camp.ui-2col .cb-sup{grid-column:1/-1}
+@media (max-width:819px){#camp.ui-2col .cwrap{width:min(900px,100%)}}
+/* campaign workshop */
+#hangar.ui-tight .hgbody{gap:8px}#hangar.ui-tight .hg-l{gap:5px;padding:8px}#hangar.ui-tight #hgPv{max-height:28vh;width:auto;max-width:100%;justify-self:center;align-self:center}
+#hangar.ui-tight .opt{padding-block:1px}#hangar.ui-tight .hg-parts,#hangar.ui-tight .hg-upg{padding:8px}
+#hangar.ui-2col .hgbody{grid-template-columns:minmax(0,1fr);width:min(760px,100%)}
+#hangar.ui-2col .hg-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}#hangar.ui-2col .hg-parts h4{grid-column:1/-1;margin:0}
+#hangar.ui-2col .hg-l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+#hangar.ui-2col .hg-l>input,#hangar.ui-2col .hg-l>canvas{grid-column:1}#hangar.ui-2col .hg-l>:last-child{grid-column:2;grid-row:1/3}
+/* trader: the weapon preview only appears when a weapon is tapped */
+#shop.ui-tight{padding-bottom:8px!important}
+#shop.ui-tight .sprev:not(.show){display:none}
+#shop.ui-tight .sprev-x{display:grid;place-items:center;position:absolute;right:10px;bottom:10px;width:38px;height:38px;padding:0;font-size:20px}
+#shop.ui-tight #shopEarn{display:none}
+#shop.ui-tight .sitem .si-d{display:none}
+/* after a battle */
+.tblwrap.ui-narrow .sumtbl,.tblwrap.ui-narrow tbody{display:block;width:100%}
+.tblwrap.ui-narrow thead,.tblwrap.ui-narrow tr:has(th){display:none}
+.tblwrap.ui-narrow tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:4px 0;border-bottom:2px solid var(--ink)}
+.tblwrap.ui-narrow td{display:flex;justify-content:space-between;gap:6px;text-align:right;border:0}
+.tblwrap.ui-narrow td.nm{grid-column:1/-1;justify-content:flex-start}
+#final.ui-tight .tblwrap.ui-narrow td:not(.nm)::before{content:attr(data-l);font-size:10px;color:#bdb39b;text-align:left;font-family:var(--f-body)}
+#final.ui-tight .sumtbl{min-width:0}#final.ui-tight .sumtbl th{font-size:9px;letter-spacing:0;padding:4px 2px}#final.ui-tight .sumtbl td{font-size:13px;padding:5px 2px}#final.ui-tight .note{display:none}
+#garage.ui-one .slottabs{display:flex;gap:3px;padding-left:4px;margin:0 0 -11px;position:relative;z-index:3}
+#garage.ui-one .slottabs .tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;font-family:var(--f-disp);color:#b9b2a0;background:linear-gradient(#353b3d,#24292a);border:3px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;padding:5px 4px 5px;margin-top:5px;cursor:pointer;box-shadow:inset 0 3px 0 var(--tc,transparent)}
+#garage.ui-one .slottabs .tab em b{font-weight:400;color:var(--tc,inherit)}
+#garage.ui-one .slottabs .tab span{max-width:100%;font-family:var(--f-mark);font-size:12px;letter-spacing:-.02em;line-height:1.25;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#garage.ui-one .slottabs .tab em{font-style:normal;font-size:9.5px;letter-spacing:.05em;line-height:1.1;opacity:.8}
+#garage.ui-one .slottabs .tab.on{background:#434a4c;color:var(--bone);margin-top:0;padding:8px 4px 8px}
+#garage.ui-one .slottabs .tab.on em{color:var(--hazard);opacity:1}
+#garage.ui-one .slottabs .tab.off{opacity:.55}
+@media (max-width:760px){.stage.ov-open:not(.menu-open) .ov:not([hidden]){flex:1 0 auto}}
+@media (min-width:600px){.ov.ui-tight .scrhead{padding-inline:46px;box-sizing:border-box}}
 </style>
 
 <div class="game"><div class="adblock" id="adBlock" hidden></div><button class="sndico top" id="sndTop" aria-label="Dźwięk"></button><div class="langsel toplang" id="topLang" data-nt><button class="pill ghost" data-lang="pl" title="Polski">PL</button><button class="pill ghost" data-lang="en" title="English">EN</button></div>
@@ -672,7 +761,7 @@ body{padding:0!important;overflow:hidden}
     </div>
 
     <div class="ov" id="title">
-      <div class="ver" id="verTag" data-nt>v1.9 CG · 25.12.2026</div>
+      <div class="ver" id="verTag" data-nt>v2.0 CG · 25.12.2026</div>
       <div class="hero"><div class="sign ol big">PANCERNY KANION</div><canvas id="titleArt" width="1440" height="630" aria-hidden="true"></canvas><div class="subsign">INWAZJA Z KSIĘŻYCA</div></div>
       <p class="tagline">Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.</p>
       <div class="epiban plate" id="epiBan" hidden><span class="epi-i" aria-hidden="true">⚠</span><p>Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.</p><div class="epi-b"><button class="pill ghost" id="epiMore">WIĘCEJ</button><button class="pill ghost" id="epiLess">OGRANICZ EFEKTY</button><button class="pill on" id="epiOk">ROZUMIEM</button></div></div>
@@ -3871,8 +3960,7 @@ function renderBrief(){const i=CAMP.sel,M=MISSIONS[i],P=PROF,b=starBits(M.id),ma
   $('campBrief').querySelectorAll('canvas[data-ek]').forEach(cn=>{const e=M.en[+cn.dataset.ek];avatar(cn,{...e.look,alien:true})});
   $('campBrief').querySelectorAll('canvas[data-pu]').forEach(cn=>{const c=cn.getContext('2d');c.clearRect(0,0,56,56);puIcon(c,cn.dataset.pu,28,28,20)});
   $('cbGo').onclick=()=>{audio();sfxClick();campStart(CAMP.sel)};$('cbHangar').onclick=()=>{sfxClick();campHangar()}}
-document.addEventListener('click',e=>{const n=e.target.closest('#campSectors [data-mi]');if(n&&!n.disabled){sfxClick();CAMP.sel=+n.dataset.mi;PROF.sel=CAMP.sel;campSup=new Set();renderCamp();
-    if(innerWidth<821)$('campBrief').scrollIntoView({block:'start',behavior:'smooth'});return}
+document.addEventListener('click',e=>{const n=e.target.closest('#campSectors [data-mi]');if(n&&!n.disabled){sfxClick();CAMP.sel=+n.dataset.mi;PROF.sel=CAMP.sel;campSup=new Set();renderCamp();return}
   const s=e.target.closest('#campBrief [data-sup]');if(s&&!s.disabled){const k=s.dataset.sup;campSup.has(k)?campSup.delete(k):campSup.add(k);sfxBuy();renderBrief()}});
 
 /* ---------- workshop ---------- */
@@ -4279,6 +4367,103 @@ const GFX=(()=>{
   return{frame(){try{draw()}catch(e){console.warn('WebGL2 off:',e);dead=true;ok=false;if(glc)hide()}},
     get active(){return shown},get supported(){return!dead},stats:()=>({lights:nL,embers:parts2.length,waves:waves.length})};
 })();
+/* ---------- screens that fit: no scrolling in the menus. When a screen is too tall for the window it is
+   tightened, then split into tabs, then long lists and texts into pages, and only as a last step scaled down. ---------- */
+const UI={tab:{},page:{},raf:0,obs:null};
+function uiPager(ov,key,n,where,show){
+  let i=clamp(UI.page[key]||0,0,n-1);UI.page[key]=i;show(i);if(n<2)return;
+  const d=document.createElement('div');d.className='uipager';
+  d.innerHTML=`<button class="pill ghost" data-d="-1" aria-label="${T('Poprzednia strona','Previous page')}">◀</button><span>${i+1} / ${n}</span><button class="pill ghost" data-d="1" aria-label="${T('Następna strona','Next page')}">▶</button>`;
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{sfxClick();UI.page[key]=(UI.page[key]+ +b.dataset.d+n)%n;uiFit()});
+  where.after(d)}
+/* show a grid or list a few rows at a time */
+function uiGrid(ov,box,sel,key,over,keep){
+  if(!box||over()<=0)return;
+  const items=[...box.querySelectorAll(sel)].filter(e=>e.getClientRects().length);if(items.length<2)return;
+  const top=items[0].offsetTop,cols=Math.max(1,items.filter(e=>Math.abs(e.offsetTop-top)<4).length),rows=Math.ceil(items.length/cols);
+  const d=document.createElement('div');d.className='uipager';d.innerHTML='<button class="pill ghost">◀</button>';box.after(d);
+  let fit=rows;
+  for(;fit>1;fit--){items.forEach((e,i)=>e.classList.toggle('uihide',i>=fit*cols));if(over()<=0)break}
+  d.remove();items.forEach(e=>e.classList.remove('uihide'));
+  const per=fit*cols,n=Math.ceil(items.length/per);
+  if(keep){const k=items.findIndex(e=>e.matches(keep));if(k>=0&&UI.page[key]===undefined)UI.page[key]=Math.floor(k/per)}
+  uiPager(ov,key,n,box,i=>items.forEach((e,j)=>e.classList.toggle('uihide',j<i*per||j>=(i+1)*per)))}
+/* long text flows into side-by-side columns, one visible at a time */
+function uiText(ov,el,key,over){
+  if(!el||!el.offsetParent)return;const o=over();if(o<=0)return;
+  const cs=getComputedStyle(el),gap=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),h=Math.max(150,el.offsetHeight-o-58),w=el.clientWidth-gap;
+  el.classList.add('uicols');el.style.height=h+'px';el.style.columnWidth=w+'px';el.style.columnGap=gap+'px';
+  const step=el.clientWidth,n=Math.max(1,Math.ceil((el.scrollWidth-4)/step));
+  uiPager(ov,key,n,el,i=>{el.scrollLeft=i*step})}
+/* tabs: each page lists the elements that belong to it */
+function uiTabs(ov,key,pages,before){
+  let i=UI.tab[key]||0;if(i>=pages.length)i=0;UI.tab[key]=i;
+  const d=document.createElement('div');d.className='uitabs';d.setAttribute('role','tablist');
+  d.innerHTML=pages.map((p,k)=>`<button class="pill ${k===i?'on':'ghost'}" role="tab" aria-selected="${k===i}">${p[0]}</button>`).join('');
+  d.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{sfxClick();UI.tab[key]=k;uiFit()});
+  before.before(d);
+  const on=new Set(pages[i][1]);pages.forEach(p=>p[1].forEach(e=>{if(e&&!on.has(e))e.classList.add('uihide')}));
+  return i}
+function uiReset(){
+  document.querySelectorAll('.uitabs,.uipager').forEach(e=>e.remove());
+  document.querySelectorAll('.uihide').forEach(e=>e.classList.remove('uihide'));
+  document.querySelectorAll('.uicols').forEach(e=>{e.classList.remove('uicols');e.scrollLeft=0;e.style.height=e.style.columnWidth=e.style.columnGap=''});
+  document.querySelectorAll('.ov').forEach(o=>{o.classList.remove('ui-tight','ui-one','ui-2col','ui-zoom','ui-notes');o.style.removeProperty('--uz')});
+  document.querySelectorAll('.ui-narrow').forEach(e=>e.classList.remove('ui-narrow'));
+  const hero=document.querySelector('#title .hero');if(hero)hero.style.width=''}
+function uiFit(){
+  UI.raf=0;if(UI.obs)UI.obs.disconnect();
+  try{uiReset();uiArrange()}catch(e){console.warn('uiFit',e)}
+  if(UI.obs){UI.obs.takeRecords();uiWatch()}}
+function uiArrange(){
+  const ov=[...document.querySelectorAll('#stage .ov')].find(o=>!o.hidden);if(!ov)return;
+  const stage=$('stage'),H0=stage.clientHeight,W0=stage.clientWidth,id=ov.id,q=s=>ov.querySelector(s),qa=s=>[...ov.querySelectorAll(s)];
+  if(!H0)return;
+  if(id==='title'&&!$('hsModal').hidden){const box=q('.hsm-box'),o=()=>box.scrollHeight-box.clientHeight;box.classList.remove('ui-small');
+    if(o()>0){box.classList.add('ui-small');uiGrid(ov,q('#hsTitle ol'),'li','hs',o)}}
+  const over=()=>Math.max(ov.scrollHeight,ov.offsetHeight)-H0-1;
+  const wider=()=>ov.scrollWidth>ov.clientWidth+1||qa('.tblwrap').some(e=>e.scrollWidth>e.clientWidth+1);
+  if(over()<=0&&!wider())return;
+  ov.classList.add('ui-tight');
+  if(id==='final'&&wider()){const t=q('.tblwrap');t.classList.add('ui-narrow');const hd=[...t.querySelectorAll('tr:first-child th')].map(e=>e.innerHTML.replace(/<br>/g,' ').trim());
+    t.querySelectorAll('tr').forEach(r=>[...r.children].forEach((c,i)=>{if(c.tagName==='TD')c.dataset.l=hd[i]||''}))}
+  const wide=W0>=820,land=W0>H0*1.25;
+  if(over()<=0)return;
+  if(id==='title'){const art=$('titleArt'),h=art.offsetHeight-over();
+    if(!(land&&H0<=560))q('.hero').style.width=Math.max(260,Math.min(q('.hero').offsetWidth,h*16/7))+'px';}
+  else if(id==='setup'){const secs=qa(':scope>.sec'),notes=qa('.optgrid .note'),segs=qa('.optgrid .seg');
+    const i=uiTabs(ov,'setup',[[T('MAPA','MAP'),[secs[0]]],[T('ZASADY','RULES'),[secs[1],...segs]],[T('OPIS','INFO'),[secs[1],...notes]]],secs[0]);
+    if(i===0)uiGrid(ov,$('maps'),'.mapc','maps',over,'.sel');
+    else if(i===2)uiText(ov,q('.optgrid'),'rules',over)}
+  else if(id==='garage'){ov.classList.add('ui-one');
+    if(over()>0){if(land)ov.classList.add('ui-2col');
+      else uiTabs(ov,'garage',[[T('WYGLĄD','LOOK'),qa('.slot .opt')],[T('DANE','STATS'),qa('.slot .stats')]],$('slotTabs'))}}
+  else if(id==='camp'){const map=$('campSectors'),br=$('campBrief'),sup=q('.cb-sup'),info=[...br.children].filter(e=>!e.matches('.cb-sup,.cb-go'));
+    const mis=[T('MISJA','MISSION'),[br,...info]],sp=[T('ZAOPATRZENIE','SUPPLIES'),[br,sup]];
+    if(wide&&H0>=560){uiTabs(ov,'campw',[mis,sp],q('.cwrap'));if(over()>0)uiGrid(ov,map,':scope>.csec','sectors',over,':has(.cnode.sel)');
+      if(over()>0){ov.classList.add('ui-2col')}}
+    else{const i=uiTabs(ov,'camp',[[T('MAPA','MAP'),[map]],[mis[0],mis[1]],[sp[0],sp[1]]],q('.cwrap'));
+      if(i===0)uiGrid(ov,map,':scope>.csec','sectors',over,':has(.cnode.sel)');
+      else{$('campProf').classList.add('uihide');if(land&&over()>0)ov.classList.add('ui-2col')}}}
+  else if(id==='hangar'){const l=q('.hg-l'),r=q('.hg-r'),parts=q('.hg-parts'),upg=q('.hg-upg');
+    const pP=[T('CZĘŚCI','PARTS'),[r,parts]],pU=[T('ULEPSZENIA','UPGRADES'),[r,upg]];
+    if((wide||land)&&H0>=480){const i=uiTabs(ov,'hgw',[pP,pU],q('.hgbody'));if(i===1&&over()>0)uiGrid(ov,upg,'.upg','upg',over)}
+    else{const i=uiTabs(ov,'hg',[[T('CZOŁG','TANK'),[l]],pP,pU],q('.hgbody'));if(land)ov.classList.add('ui-2col');if(i===2&&over()>0)uiGrid(ov,upg,'.upg','upg',over)}}
+  else if(id==='shop')uiGrid(ov,$('shopGrid'),'.sitem','shop'+($('shopGrid').dataset.g||0),over);
+  else if(id==='final'){const secs=qa(':scope>.sec');
+    const i=uiTabs(ov,'final',[[T('STATYSTYKI','STATS'),[secs[0]]],[T('REKORDY','HIGH SCORES'),[secs[1]]]],secs[0]);
+    if(i===1)uiGrid(ov,q('#hsFinal ol'),'li','hsf',over)}
+  else if(id==='pause')uiText(ov,qa('.pane').find(p=>!p.hidden),'pane'+(qa('.pane').find(p=>!p.hidden)||{dataset:{}}).dataset.pane,over);
+  /* last resort: make everything a little smaller */
+  let z=1;for(let k=0;k<10&&over()>0&&z>.51;k++){const h=Math.max(ov.scrollHeight,ov.offsetHeight);z=Math.max(.5,z*(H0/h)-.02);ov.classList.add('ui-zoom');ov.style.setProperty('--uz',z.toFixed(3))}}
+function uiSchedule(){if(!UI.raf)UI.raf=requestAnimationFrame(uiFit)}
+function uiWatch(){UI.obs.observe($('stage'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-g','class']})}
+UI.obs=new MutationObserver(list=>{for(const m of list){const t=m.target;if(t.nodeType===1&&t.closest('.ov')&&!(m.type==='attributes'&&m.attributeName==='class'&&t.matches('.toast,.hstabs .tab'))){uiSchedule();return}}});
+uiWatch();addEventListener('resize',uiSchedule);addEventListener('orientationchange',uiSchedule);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(uiSchedule);
+document.addEventListener('click',e=>{if(e.target.closest('#campSectors [data-mi]:not([disabled])')){UI.tab.camp=1;uiSchedule()}},true);
+uiSchedule();
+
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);if(phase!=='menu')perfTick(now-last);last=now;
   toastBusy-=dt;if(toastBusy<=0&&toastQ.length){showToast(toastQ.shift());toastBusy=1.45}
