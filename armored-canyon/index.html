@@ -797,7 +797,7 @@ body{padding:0!important;overflow:hidden}
     </div>
 
     <div class="ov" id="title">
-      <div class="ver" id="verTag" data-nt>v2.2 CG · 25.12.2026</div>
+      <div class="ver" id="verTag" data-nt>v2.3 CG · 25.12.2026</div>
       <div class="hero"><div class="sign ol big">PANCERNY KANION</div><canvas id="titleArt" width="1440" height="630" aria-hidden="true"></canvas><div class="subsign">INWAZJA Z KSIĘŻYCA</div></div>
       <p class="tagline">Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.</p>
       <div class="epiban plate" id="epiBan" hidden><span class="epi-i" aria-hidden="true">⚠</span><p>Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.</p><div class="epi-b"><button class="pill ghost" id="epiMore">WIĘCEJ</button><button class="pill ghost" id="epiLess">OGRANICZ EFEKTY</button><button class="pill on" id="epiOk">ROZUMIEM</button></div></div>
@@ -3213,7 +3213,8 @@ function fitCanvas(){const cw=cv.clientWidth||1,ch=cv.clientHeight||1,dpr=Math.m
   if(cw!==cam.cw||ch!==cam.ch||dpr!==cam.dpr){cam.cw=cw;cam.ch=ch;cam.dpr=dpr;cv.width=Math.max(1,Math.round(cw*dpr));cv.height=Math.max(1,Math.round(ch*dpr))}}
 const sFit=()=>Math.max(cam.cw/W,cam.ch/H);
 function camClamp(){cam.z=clamp(cam.z,zMin(),Z_MAX);const s=sFit()*cam.z,vw=cam.cw/s,vh=cam.ch/s;
-  cam.x=vw>=W?W/2:clamp(cam.x,vw/2,W-vw/2);cam.y=vh>=H?clamp(cam.y,-H*SKY_UP+vh/2,H-vh/2):clamp(cam.y,-H*SKY_UP+vh/2,H-vh/2);
+  cam.x=vw>=W?W/2:clamp(cam.x,vw/2,W-vw/2);/* zoomed out further than sky+ground (tall phone): keep the ground at the bottom; the two limits cross there and made the picture shake */
+  cam.y=vh>=H*(1+SKY_UP)?H-vh/2:clamp(cam.y,-H*SKY_UP+vh/2,H-vh/2);
   cam.s=s;cam.vw=vw;cam.vh=vh;cam.vx=cam.x-vw/2;cam.vy=cam.y-vh/2}
 const zFor=vw=>clamp(cam.cw/(vw*sFit()),1,Z_MAX);
 const zEnd=()=>clamp(zFor(820*U),1,Z_MAX);
