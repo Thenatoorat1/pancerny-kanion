@@ -737,6 +737,35 @@ body{padding:0!important;overflow:hidden}
 #garage.ui-one .slottabs .tab.off{opacity:.55}
 @media (max-width:760px){.stage.ov-open:not(.menu-open) .ov:not([hidden]){flex:1 0 auto}}
 @media (min-width:600px){.ov.ui-tight .scrhead{padding-inline:46px;box-sizing:border-box}}
+/*RETCSS*/
+.sp{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;width:100%}
+.sp-card{padding:10px 18px;max-width:460px}.sp-card h3{margin:0 0 4px}.sp-card p{margin:0}
+.sp-note{margin:0;max-width:520px;color:#e9dfc6;font-size:14px}
+.sp-streak{font-family:var(--f-disp);font-size:18px;color:var(--bone)}.sp-streak b{font-size:26px;color:#f0b92b}
+.sp-goal{display:grid;gap:4px;justify-items:center;width:min(100%,420px);margin:6px auto 0;font-family:var(--f-disp);color:var(--bone);font-size:14px;text-align:center}
+.sp-goal .xpbar{width:100%;height:10px}.sp-goal span{font-size:13px;color:#cfc6b0}
+.sp-rew{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-family:var(--f-disp);font-size:18px;color:#f0b92b}.sp-rew .up{color:#9ee22f}
+#final .sp-slot{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.sp-medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(100%,640px)}
+.sp-medal{display:flex;align-items:center;gap:8px;padding:6px 8px;text-align:left;color:var(--bone);border:0;cursor:pointer;font:inherit}
+.sp-medal:disabled{opacity:.7;cursor:default}.sp-medal.on{outline:3px solid #f0b92b}
+.sp-medal i{flex:none;width:32px;height:32px;border-radius:50%;border:3px solid #15171a;display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
+.sp-medal[data-m=st] i{color:#8a5a00}
+.sp-medal span{display:grid;min-width:0}.sp-medal b{font-family:var(--f-disp);font-size:14px;line-height:1.1}.sp-medal em{font-style:normal;font-size:12px;color:#cfc6b0;line-height:1.15}
+.sp-perks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sp-perk{min-width:140px;max-width:200px;padding:10px;display:grid;gap:3px;color:var(--bone);border:0;cursor:pointer;font:inherit}.sp-perk:hover{outline:3px solid #f0b92b}
+.sp-perk b{font-family:var(--f-disp);font-size:16px}.sp-perk em{font-style:normal;font-size:13px;color:#cfc6b0}
+#spBanner{position:absolute;left:6%;right:6%;top:36%;z-index:6;display:grid;justify-items:center;pointer-events:none;opacity:0}
+#spBanner b{font-family:var(--f-mark);font-size:clamp(28px,7vw,62px);color:#f0b92b;-webkit-text-stroke:2px #15171a;text-shadow:0 4px 0 #15171a;text-align:center;line-height:1.05}
+#spBanner span{font-family:var(--f-disp);font-size:clamp(14px,2.6vw,20px);color:#fff;text-shadow:0 2px 0 #15171a,0 0 6px #15171a}
+#spBanner.go{animation:spPop 1.9s ease-out forwards}
+@keyframes spPop{0%{opacity:0;transform:scale(2) rotate(-8deg)}12%{opacity:1;transform:scale(1) rotate(-4deg)}80%{opacity:1;transform:scale(1.04) rotate(-4deg)}100%{opacity:0;transform:translateY(-30px) rotate(-4deg)}}
+.tn-opts .bigbtn{position:relative}.sp-dot,.sp-tick{position:absolute;top:-7px;right:-5px;width:22px;height:22px;border-radius:50%;border:3px solid #15171a;background:#d8433a;color:#fff;font:800 13px/16px var(--f-disp);font-style:normal}.sp-tick{background:#4c9a2a}
+@media (max-width:420px){.sp-medals{gap:4px}.sp-medal{padding:4px 5px;gap:5px}.sp-medal i{width:26px;height:26px;font-size:13px}.sp-medal b{font-size:12px}.sp-medal em{font-size:11px}}
+@media (max-width:760px){#title.ov .titlenav .tn-opts:last-child{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:min(100%,360px)}#title.ov .titlenav .tn-opts:last-child .bigbtn{min-width:0;font-size:14px;padding:9px 6px 7px}}
+.sp-rank{width:min(100%,380px);padding:8px 14px;font-family:var(--f-disp);color:var(--bone)}.sp-rank ol{margin:0;padding-left:26px;text-align:left}.sp-rank li b{float:right;color:#f0b92b}
+/*/RETCSS*/
+
 </style>
 
 <div class="game"><div class="adblock" id="adBlock" hidden></div><button class="sndico top" id="sndTop" aria-label="Dźwięk"></button><div class="langsel toplang" id="topLang" data-nt><button class="pill ghost" data-lang="pl" title="Polski">PL</button><button class="pill ghost" data-lang="en" title="English">EN</button></div>
@@ -761,11 +790,11 @@ body{padding:0!important;overflow:hidden}
     </div>
 
     <div class="ov" id="title">
-      <div class="ver" id="verTag" data-nt>v2.0 CG · 25.12.2026</div>
+      <div class="ver" id="verTag" data-nt>v2.1 CG · 25.12.2026</div>
       <div class="hero"><div class="sign ol big">PANCERNY KANION</div><canvas id="titleArt" width="1440" height="630" aria-hidden="true"></canvas><div class="subsign">INWAZJA Z KSIĘŻYCA</div></div>
       <p class="tagline">Obcy zajęli Księżyc i lądują na Ziemi. Poprowadź ostatni oddział pancerny od pustkowi aż do gniazda Królowej Roju.</p>
       <div class="epiban plate" id="epiBan" hidden><span class="epi-i" aria-hidden="true">⚠</span><p>Ostrzeżenie o fotowrażliwości: gra zawiera błyski, wybuchy i drgania ekranu, które u osób z padaczką fotogenną mogą wywołać napad. Efekty możesz ograniczyć w każdej chwili w menu Obraz.</p><div class="epi-b"><button class="pill ghost" id="epiMore">WIĘCEJ</button><button class="pill ghost" id="epiLess">OGRANICZ EFEKTY</button><button class="pill on" id="epiOk">ROZUMIEM</button></div></div>
-      <div class="titlenav"><div class="tn-opts"><button class="pill ghost" id="optBtn">MENU I USTAWIENIA</button><button class="pill ghost" id="helpBtn2">JAK GRAĆ</button><button class="pill ghost hsbtn" id="hsBtn"><span class="cup" aria-hidden="true"></span>NAJLEPSZE WYNIKI</button></div><div class="tn-main"><button class="bigbtn camp" id="campBtn"><span class="ol s">KAMPANIA</span></button><div class="campbadge" id="campBadge" data-nt></div></div><div class="tn-opts"><button class="bigbtn alt" id="playBtn"><span class="ol s">SZYBKA BITWA</span></button><button class="bigbtn alt" id="customBtn"><span class="ol s">WŁASNA GRA</span></button></div></div>
+      <div class="titlenav"><div class="tn-opts"><button class="pill ghost" id="optBtn">MENU I USTAWIENIA</button><button class="pill ghost" id="medalBtn" data-nt></button><button class="pill ghost" id="helpBtn2">JAK GRAĆ</button><button class="pill ghost hsbtn" id="hsBtn"><span class="cup" aria-hidden="true"></span>NAJLEPSZE WYNIKI</button></div><div class="tn-main"><button class="bigbtn camp" id="campBtn"><span class="ol s">KAMPANIA</span></button><div class="campbadge" id="campBadge" data-nt></div></div><div class="tn-opts"><button class="bigbtn alt" id="dailyBtn" data-nt></button><button class="bigbtn alt" id="waveBtn" data-nt></button><button class="bigbtn alt" id="playBtn"><span class="ol s">SZYBKA BITWA</span></button><button class="bigbtn alt" id="customBtn"><span class="ol s">WŁASNA GRA</span></button></div></div>
       <div class="hsmodal" id="hsModal" hidden role="dialog" aria-modal="true" aria-labelledby="hsmT"><div class="hsm-box plate"><div class="hsm-head"><div class="sign ol" id="hsmT">NAJLEPSZE WYNIKI</div><button class="pill on hsm-x" id="hsClose" aria-label="Zamknij">✕</button></div><div class="sec narrow hsm-sec"><div class="hsbar"><div class="hshead"><p class="note hsnote">Twoje rekordy z tego urządzenia. Wynik to średnia punktów na rundę, osobno dla każdego poziomu komputera.</p></div><div class="hstabs cats" data-for="hsTitle" role="tablist"><button class="tab" data-cat="latwy" role="tab">ŁATWY</button><button class="tab on" data-cat="sredni" role="tab">ŚREDNI</button><button class="tab" data-cat="trudny" role="tab">TRUDNY</button></div></div><div class="hs plate" id="hsTitle"></div></div></div></div>
     </div>
 
@@ -800,6 +829,7 @@ body{padding:0!important;overflow:hidden}
     <div class="ov" id="final" hidden>
       <div class="sign ol">PODSUMOWANIE</div>
       <div class="ol" id="finTitle" data-nt style="font-size:clamp(20px,3.6vw,36px);text-align:center">OCALAŁ</div>
+      <div class="sp-slot" id="finSp"></div>
       <div class="sec"><h3>STATYSTYKI</h3><div class="tblwrap plate"><table class="sumtbl" id="finTable"></table></div>
         <p class="note">Punkty: 500 za wygraną rundę, 1 za każdy punkt zadanych obrażeń, 100 za zniszczony czołg i 25 za ufoludka.</p></div>
       <div class="sec narrow"><h3>REKORDY</h3><div class="hsbar"><div class="hshead"><p class="note hsnote">Twoje rekordy z tego urządzenia. Wynik to średnia punktów na rundę, osobno dla każdego poziomu komputera.</p></div><div class="hstabs cats" data-for="hsFinal" role="tablist"><button class="tab" data-cat="latwy" role="tab">ŁATWY</button><button class="tab on" data-cat="sredni" role="tab">ŚREDNI</button><button class="tab" data-cat="trudny" role="tab">TRUDNY</button></div></div><div class="hs plate" id="hsFinal"></div></div>
@@ -896,7 +926,7 @@ body{padding:0!important;overflow:hidden}
 'use strict';
 const DMG=0.8,G0=320,DT=1/120,SPD0=6.8,WINDK=14,TURN=30;
 let W=1440,H=810,U=1,SPD=SPD0,K=1,G=G0;
-let hitStop=0,ufoEvery=0,fxLevel=0;const CAMP={on:false,mi:0,sel:0,saved:null,sup:[]};
+let hitStop=0,ufoEvery=0,fxLevel=0;var SP={mode:null},FX={slow:0,shot:null};const CAMP={on:false,mi:0,sel:0,saved:null,sup:[]};
 try{const v=localStorage.getItem('armored-canyon-efekty');if(v!=null)fxLevel=Math.max(0,Math.min(2,(+v)|0));else if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)fxLevel=1}catch(e){}
 let gfxOn=true,SHK={x:0,y:0};
 try{if(localStorage.getItem('armored-canyon-webgl')==='0')gfxOn=false}catch(e){}
@@ -1070,7 +1100,8 @@ function applyLang(){try{document.documentElement.lang=lang}catch(e){}document.d
   walkTr(document.body,lang==='en');
   document.querySelectorAll('.langsel [data-lang]').forEach(b=>b.className='pill '+(b.dataset.lang===lang?'on':'ghost'));
   if(!i18nObs){i18nObs=new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(n=>walkTr(n,true));else if(m.type==='characterData')trNode(m.target);else trAttr(m.target,m.attributeName)}});
-    i18nObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18A})}}
+    i18nObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18A})}
+  if($('dailyBtn').onclick)spTitle()}
 
 const cv=$('cv'),ctx=cv.getContext('2d');
 const DPR=Math.min(1.5,Math.max(1,window.devicePixelRatio||1));
@@ -1648,6 +1679,9 @@ function drawTank(c,x,y,tilt,angle,look,s=1,o={}){
   if(o.laser){c.fillStyle='#ff4a3a';c.fillRect(6,-1.5,BL-12,3);c.shadowColor='#ff4a3a';c.shadowBlur=14;c.beginPath();c.arc(BL,0,4.5,0,7);c.fill();c.shadowBlur=0;c.lineWidth=2;c.stroke();c.lineWidth=3}
   if(o.frozen){c.fillStyle='rgba(190,230,255,.75)';rr(c,-1,-5,BL+1,10,3);c.fill();c.fillStyle='#e8f6ff';for(let i=6;i<BL;i+=7){c.beginPath();c.moveTo(i,4);c.lineTo(i+2,11);c.lineTo(i+4,4);c.closePath();c.fill()}}
   c.restore();
+  if(look.flag){const f=flagOf(look.flag);if(f){const w=Math.sin((typeof time==='number'?time:0)*5+x*.02)*2.5;c.save();c.strokeStyle=INK;c.lineWidth=2.4;c.beginPath();c.moveTo(-24,-24);c.lineTo(-27,-70);c.stroke();
+    c.fillStyle=f[0];c.beginPath();c.moveTo(-27,-70);c.quadraticCurveTo(-40,-72+w,-52,-62+w);c.quadraticCurveTo(-40,-60+w,-26.2,-54);c.closePath();c.fill();c.lineWidth=2;c.stroke();
+    c.fillStyle=look.flag==='st'?'#8a5a00':'#fff';c.font='bold 10px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(f[1],-36,-62.5+w*.6);c.restore()}}
   /* ---- antenna (behind the turret) ---- */
   if(look.turret!==3){c.strokeStyle='#2a2b2a';c.lineWidth=1.6;c.beginPath();c.moveTo(-14,-31);c.quadraticCurveTo(-18,-44,-22+Math.sin((typeof time==='number'?time:0)*3+x*.01)*1.5,-56);c.stroke();c.fillStyle='#d23a2a';c.beginPath();c.arc(-22+Math.sin((typeof time==='number'?time:0)*3+x*.01)*1.5,-56.5,1.8,0,7);c.fill();c.strokeStyle=INK;c.lineWidth=3}
   /* ---- crew ---- */
@@ -1819,7 +1853,7 @@ function updateUfos(dt){
       else{u.beam=Math.max(0,u.beam-dt*3);if(u.beam<=0){u.beamOff=false;u.st=u.left>0&&u.spots.length?'fly':'leave'}}}
     else if(u.st==='leave'){u.beam=Math.max(0,u.beam-dt*3);u.vy-=260*dt;u.y+=u.vy*dt;u.x+=Math.sin(u.ph*1.3)*40*dt;if(u.y<-H*SKY_UP-80)u.st='gone'}}
   ufos=ufos.filter(u=>u.st!=='gone')}
-function downUfo(u,by){if(u.st==='crash'||u.st==='gone')return;u.st='crash';u.beam=0;u.vx=rand(-90,90);u.vy=-90;u.spin=rand(-4,4)||2;u.rot=u.tilt||0;u.killer=by||null;
+function downUfo(u,by){if(u.st==='crash'||u.st==='gone')return;if(by&&by.human)spStat('ufo');u.st='crash';u.beam=0;u.vx=rand(-90,90);u.vy=-90;u.spin=rand(-4,4)||2;u.rot=u.tilt||0;u.killer=by||null;
   if(by&&by.sg){by.sg.zombies+=3;by.sg.ufos=(by.sg.ufos||0)+1;if(by.earn){by.cash+=50;by.earn.zomb+=50}}
   texts.push({x:u.x,y:u.y-46,s:'UFO ZESTRZELONE!',t:0,col:'#ff7be0'});shake=Math.max(shake,8);sfxCrack(true);
   for(let q=0;q<18;q++)parts.push({k:'spark',x:u.x+rand(-30,30),y:u.y+rand(-8,8),vx:rand(-200,200),vy:rand(-200,60),life:rand(.3,.8)})}
@@ -2091,6 +2125,7 @@ function coachDone(){if(!coachOn)return;coachOn=false;const el=$('coach');if(el)
 
 document.addEventListener('click',e=>{const b=e.target.closest('.hstabs [data-cat]');if(!b)return;const id=b.parentElement.dataset.for;hsCat[id]=b.dataset.cat;sfxClick();renderHS($(id))});
 function showFinal(){if(CAMP.on){campFinish();return}
+  if(SP.mode){spFinish();return}
   const sorted=[...tanks].sort((a,b)=>score(b)-score(a)||b.wins-a.wins);
   const topW=Math.max(...tanks.map(t=>t.wins)),win=tanks.filter(t=>t.wins===topW);
   if(isTeamGame()&&topW>0){const wt=win[0].team,same=win.every(t=>t.team===wt);$('finTitle').textContent=same?T('WYGRYWA ','WINNER: ')+teamName(wt)+': '+tanks.filter(t=>t.team===wt).map(t=>t.name.toUpperCase()).join(T(' I ',' & ')):T('REMIS DRUŻYN','TEAMS DRAW')}else
@@ -2104,7 +2139,7 @@ function showFinal(){if(CAMP.on){campFinish();return}
     l.push({id,cat,mode:gm,rounds:rp,name:t.name,score:Math.round(score(t)/rp),wins:t.sg.wins,dealt:Math.round(t.sg.dealt),kills:t.sg.kills,zombies:t.sg.zombies,best:t.sg.best,map:mapName,date})}
   saveHS(l);
   if(cat!=='gracze'&&humans.length===1){cgSubmitScore(Math.round(score(humans[0])/rp));if(humans[0].sg.wins===topW&&win.length===1&&win[0]===humans[0])cgGame('happytime')}
-  renderHS($('hsFinal'),ids);phase='menu';$('again').disabled=false;$('again').querySelector('span').textContent='ZAGRAJ PONOWNIE';showOverlay('final');
+  renderHS($('hsFinal'),ids);phase='menu';$('finSp').innerHTML=quickReward();$('again').disabled=false;$('again').querySelector('span').textContent='ZAGRAJ PONOWNIE';showOverlay('final');
 }
 function dropCrates(n){const xs=[];for(let k=0;k<n;k++){let x,tries=0;do{x=rand(80,W-80);tries++}while(tries<20&&(xs.some(o=>Math.abs(o-x)<200)||tanks.some(t=>t.alive&&Math.abs(t.x-x)<60)));xs.push(x)}
   const mp=puPool();xs.forEach(x=>{const pool=Math.random()<.5&&mp.length?mp:BASE_PU;crates.push({x,y:-40,vy:0,landed:false,type:pool[(Math.random()*pool.length)|0],ttl:3*aliveCount(),ph:rand(0,6)})})}
@@ -2153,7 +2188,7 @@ function startRound(){
   if(CAMP.on)campOnRoundStart();
   phase='starting';cgPlay(true);buildCards();startIntro(L(MAP.name).toUpperCase()+(feats.length?' · '+L(feats[0]):''));
 }
-function startGame(){CAMP.on=false;ufoEvery=0;
+function startGame(){CAMP.on=false;ufoEvery=0;SP={mode:null};
   if(teamMode!=='ffa')applyMode();const TM=TEAMS[teamMode];
   tanks=config.map((c,i)=>[c,i]).filter(([c])=>c.type!=='off').map(([c,i])=>({name:(c.name.trim()||T('Gracz','Player')).slice(0,12),human:c.type==='human',look:lookOf(c),wins:0,cash:START_CASH,inv:{},earn:null,sg:{dealt:0,taken:0,kills:0,zombies:0,wins:0,best:null},...(TM?{team:TM[i]}:{})}));
   if(TM&&teamMode==='2v2')tanks=[tanks[0],tanks[2],tanks[1],tanks[3]];
@@ -2194,7 +2229,7 @@ function startTurnBody(firstMsg){
   if(MAP.horde&&turnCount>1&&--hordeIn<=0){hordeIn=HORDE_EVERY*aliveCount();spawnHorde();msg=null}
   if((MAP.zombies||ufoEvery)&&turnCount>1&&--waveIn<=0){waveIn=(ufoEvery||WAVE_EVERY)*aliveCount();if(skipWaves>0){skipWaves--;texts.push({x:W/2,y:H*.3,s:'INWAZJA ODWOŁANA',t:0,col:'#9ee22f'})}else{spawnWave();msg=null}}
   maybeDrop();
-  if(!canUse(t,curW(t)))t.wi=0;
+  if(!canUse(t,curW(t)))t.wi=defWi(t);
   if(msg)toast(msg);
   if(t.hp<=.5){phase='resolve';resolveT=0;return}
   if(t.human)coachShow();else coachHide();
@@ -2214,7 +2249,7 @@ function endTurn(){
   startTurn();
 }
 function roundOver(winner,reason){
-  phase='over';cgPlay(false);if(CAMP.on){CAMP.winner=winner;CAMP.nuked=reason==='nuke'}
+  phase='over';cgPlay(false);if(CAMP.on){CAMP.winner=winner;CAMP.nuked=reason==='nuke'}SP.winner=winner;FX.shot=null;
   const ws=!winner?[]:winner.team!=null?tanks.filter(t=>t.team===winner.team):[winner];
   tanks.forEach(t=>{if(t.earn){t.cash+=100;t.earn.base=100}});ws.forEach(w=>{if(w.earn){w.cash+=200;w.earn.win=200}});
   ws.forEach(w=>{w.wins++;w.sg.wins++;const tt=Math.round(roundElapsed);if(w.sg.best==null||tt<w.sg.best)w.sg.best=tt});const wname=!winner?'':winner.team!=null?teamName(winner.team)+' ('+ws.map(t=>t.name.toUpperCase()).join(T(' I ',' & '))+')':winner.name.toUpperCase();
@@ -2248,7 +2283,7 @@ function addDirt(cx,cy,r){
 function hurt(t,dm,col='#e9dfc6',quiet=false,src=null){
   dm*=t.st.armor;
   if(t.shield>0){const a=Math.min(t.shield,dm);t.shield-=a;dm-=a;if(!quiet)texts.push({x:t.x,y:t.y-96,s:'TARCZA',t:0,col:'#7fc4e6'})}
-  if(dm<=0)return 0;dm=Math.min(dm,t.hp);t.hp=Math.max(0,t.hp-dm);t.hurt=1;if(t.sg)t.sg.taken+=dm;if(src&&src!==t){if(foe(src,t)){if(src.sg)src.sg.dealt+=dm;if(src.earn){src.cash+=dm;src.earn.dmg+=dm}}t.lastHit=src}if(!quiet){texts.push({x:t.x,y:t.y-70,s:'-'+Math.round(dm),t:0,col,big:dm>=25});if(dm>=6){hitStop=Math.max(hitStop,Math.min(.14,.02+dm*.0022));shake=Math.max(shake,Math.min(16,dm*.3));for(let q=0;q<Math.min(16,dm/2.5);q++)parts.push({k:'spark',x:t.x+rand(-22,22)*t.st.scale,y:t.y-20*t.st.scale+rand(-12,12),vx:rand(-240,240),vy:rand(-280,-40),life:rand(.25,.6)});sfxHit(dm,t.x)}}return dm;
+  if(dm<=0)return 0;dm=Math.min(dm,t.hp);t.hp=Math.max(0,t.hp-dm);t.hurt=1;if(t.sg)t.sg.taken+=dm;if(src&&src!==t){if(foe(src,t)){if(src.sg)src.sg.dealt+=dm;if(src.earn){src.cash+=dm;src.earn.dmg+=dm}}t.lastHit=src;if(src.human&&foe(src,t))spHit(src,t,dm)}if(!quiet){texts.push({x:t.x,y:t.y-70,s:'-'+Math.round(dm),t:0,col,big:dm>=25});if(dm>=6){hitStop=Math.max(hitStop,Math.min(.14,.02+dm*.0022));shake=Math.max(shake,Math.min(16,dm*.3));for(let q=0;q<Math.min(16,dm/2.5);q++)parts.push({k:'spark',x:t.x+rand(-22,22)*t.st.scale,y:t.y-20*t.st.scale+rand(-12,12),vx:rand(-240,240),vy:rand(-280,-40),life:rand(.25,.6)});sfxHit(dm,t.x)}}return dm;
 }
 function collect(c,t){
   const i=crates.indexOf(c);if(i<0)return;crates.splice(i,1);if(!t)return;
@@ -2276,6 +2311,7 @@ function collect(c,t){
 /* ---------- firing / physics ---------- */
 function muzzle(t,ang=t.angle){const c=Math.cos(t.tilt),s=Math.sin(t.tilt),k=t.st.scale,px=-2*k,py=-29*k;const wx=t.x+px*c-py*s,wy=t.y+px*s+py*c;const a=ang*Math.PI/180-t.tilt,L=BLEN[t.look.barrel]*k;return{x:wx+Math.cos(a)*L,y:wy-Math.sin(a)*L,a,px:wx,py:wy}}
 const curW=t=>WEAPONS[t.wi];
+const defWi=t=>t.ammo.shell>0?0:Math.max(0,WEAPONS.findIndex(w=>w.dmg>0&&t.ammo[w.id]>0));
 const cold=t=>isSlow()&&!(t.fx.heater>0);
 function moveTarget(t){const dir=t.angle<=90?1:-1;return{dir,x:clamp(t.x+dir*t.power*1.8*t.st.moveMul*(cold(t)?.65:1),40,W-40)}}
 function jumpVel(t){const dir=t.angle<=90?1:-1,f=(cold(t)?.85:1)*(zoneAt(t.x)==='mud'?.6:1);return{vx:dir*(60+t.power*1.6)*t.st.jumpX*f,vy:-260*t.st.jumpH*f}}
@@ -2284,7 +2320,7 @@ function fire(){coachDone();doFire()}
 function doFire(){
   if(phase!=='aim')return;const t=tanks[cur],w=curW(t);if(!canUse(t,w))return;
   if(w.ammo!==Infinity){t.ammo[w.id]--;if(t.rb&&t.rb[w.id]>0)t.rb[w.id]--}
-  $('picker').hidden=true;phase='resolve';resolveT=0;cam.manual=false;
+  $('picker').hidden=true;phase='resolve';resolveT=0;cam.manual=false;spShot(t);
   if(w.move){const m=moveTarget(t);t.moving={dir:m.dir,left:Math.abs(m.x-t.x)};sfxEngine();if(t.ammo[w.id]<=0)t.wi=0;return}
   if(w.jump){const v=jumpVel(t);t.jumping=true;t.vx=v.vx;t.vy=v.vy;t.y-=2;t.jumpCd=3;sfxJump();t.wi=0;
     for(let i=0;i<8;i++)parts.push({k:'smoke',x:t.x+rand(-25,25),y:t.y-4,vx:rand(-40,40),vy:rand(-30,-5),r:rand(4,8),gr:14,life:.7,max:.7,col:MAP.snow?'#ffffff':'#b8a68a'});return}
@@ -2366,7 +2402,7 @@ function aiStart(t){
     const rel=a+t.tilt*180/Math.PI;if(rel>=0&&rel<=180){t.ai={a:clamp(Math.round(rel+gauss()*nz[2]),0,180),p:t.power,wi:WI('laser'),wait:rand(.4,.8),think:.7};return}}
   const dist=Math.abs(tg.x-t.x);let wid='shell';
   for(const[id,p]of[['nuke',.45],['heavy',.35],['napalm',.3],['para',.3],['bounce',.25],['drill',.25],['crazy',.3],['homing',.35],['cryo',.3],['zbomb',.3],['quake',.3],['abduct',.3],['hole',.3],['mini',.2]]){const w=WEAPONS[WI(id)];if(t.ammo[id]>0&&dist>(w.r||30)+80&&Math.random()<p){wid=id;break}}
-  const w=WEAPONS[WI(wid)];
+  if(!(t.ammo[wid]>0))wid=WEAPONS[defWi(t)].id;const w=WEAPONS[WI(wid)];
   const HT=holoAt(tg)||tg;const score=r=>{if(!r)return 1e9;let s=Math.hypot(r.x-HT.x,r.y-(HT.y-15));if(Math.hypot(r.x-t.x,r.y-t.y)<w.r*t.st.rMul+40)s+=900;return s};
   let best={s:1e9,a:t.frozen?t.angle:(t.x<tg.x?50:130),p:60};
   const A0=t.frozen?Math.round(t.angle):8,A1=t.frozen?Math.round(t.angle):172;
@@ -2375,14 +2411,14 @@ function aiStart(t){
   for(let a=b0.a-R;a<=b0.a+R;a+=.5)for(let p=b0.p-3;p<=b0.p+3;p+=.5){if(p<5||p>t.st.maxPow)continue;const s=score(simulate(t,a,p));if(s<best.s)best={s,a,p}}
   t.ai={a:t.frozen?t.angle:clamp(Math.round(best.a+gauss()*nz[0]),0,180),p:clamp(Math.round(best.p+gauss()*nz[1]),5,100),wi:WI(wid),wait:rand(.4,.8),think:.7};
 }
-function aiUpdate(t,dt){const ai=t.ai;if(!ai)return;if(ai.think>0){ai.think-=dt;return}t.wi=ai.wi;if(!canUse(t,curW(t)))t.wi=0;
+function aiUpdate(t,dt){const ai=t.ai;if(!ai)return;if(ai.think>0){ai.think-=dt;return}t.wi=ai.wi;if(!canUse(t,curW(t)))t.wi=defWi(t);
   if(ai.ax!=null&&curW(t).air){const d=ai.ax-t.airX;t.airX+=Math.sign(d)*Math.min(Math.abs(d),650*dt);if(Math.abs(d)>.5)return}
   const da=ai.a-t.angle,dp=ai.p-t.power;t.angle+=Math.sign(da)*Math.min(Math.abs(da),75*dt);t.power+=Math.sign(dp)*Math.min(Math.abs(dp),60*dt);
   if(Math.abs(da)<.01&&Math.abs(dp)<.01){t.angle=ai.a;t.power=ai.p;ai.wait-=dt;if(ai.wait<=0)fire()}}
 
 /* ---------- update ---------- */
 let acc=0;
-function killTank(t){if(t.lastHit&&foe(t.lastHit,t)&&t.lastHit.sg){t.lastHit.sg.kills++;if(t.lastHit.earn){t.lastHit.cash+=75;t.lastHit.earn.kill+=75}}t.alive=false;t.hp=0;explode(t.x,t.y-15,{r:44,dmg:26});texts.push({x:t.x,y:t.y-90,s:'BUM!',t:0,col:'#f0b92b',big:1});hitStop=Math.max(hitStop,.26);shake=Math.max(shake,14);sfxKill()}
+function killTank(t){if(t.lastHit&&foe(t.lastHit,t)&&t.lastHit.sg){t.lastHit.sg.kills++;if(t.lastHit.earn){t.lastHit.cash+=75;t.lastHit.earn.kill+=75}}t.alive=false;t.hp=0;spKill(t);explode(t.x,t.y-15,{r:44,dmg:26});texts.push({x:t.x,y:t.y-90,s:'BUM!',t:0,col:'#f0b92b',big:1});hitStop=Math.max(hitStop,.26);shake=Math.max(shake,14);sfxKill()}
 function physicsStep(){
   for(let i=planes.length-1;i>=0;i--){const pl=planes[i];pl.x+=pl.vx*DT;pl.t+=DT;
     while(pl.drops.length&&(pl.vx>0?pl.x>=pl.drops[0]:pl.x<=pl.drops[0])){const dx=pl.drops.shift();projectiles.push({x:dx,y:pl.y+14,vx:pl.vx*.06,vy:40,w:AIRB,owner:pl.owner,age:1,tr:false,sm:0,mult:pl.mult,gen:0,windMul:.3,rMul:1});tone(1500,420,.8,'sine',.035)}
@@ -3433,7 +3469,7 @@ $('zFocus').onclick=()=>{sfxClick();const t=tanks[cur];if(!t)return;cam.manual=f
 
 /* ---------- overlays / workshop ---------- */
 const SCREENS=['title','setup','garage','final','shop','camp','hangar','campres'];let helpReturn=null;
-function showOverlay(id){if(id&&typeof coachHide==='function')coachHide();['title','setup','garage','final','result','pause','shop','camp','hangar','campres'].forEach(o=>$(o).hidden=o!==id);
+function showOverlay(id){if(id&&typeof coachHide==='function')coachHide();if(id)$('spBanner')?.remove();['title','setup','garage','final','result','pause','shop','camp','hangar','campres'].forEach(o=>$(o).hidden=o!==id);
   const scr=SCREENS.includes(id)||(id==='pause'&&phase==='menu');
   $('stage').classList.toggle('ov-open',!!id);$('stage').classList.toggle('menu-open',scr);
   $('topLang').hidden=id!=='title';$('hudTop').hidden=scr;$('topbtns').hidden=scr;$('controls').hidden=scr;$('camctl').hidden=scr;$('picker').hidden=true;
@@ -3905,7 +3941,7 @@ function loadProf(force){if(PROF&&!force)return PROF;let p=null;try{p=JSON.parse
   for(const k in PART_LV){if(PROF.look[k]==null||PART_LV[k][PROF.look[k]]==null||PART_LV[k][PROF.look[k]]>PROF.lvl)PROF.look[k]=0}return PROF}
 function saveProf(){if(!PROF)return;try{store.set(CAMP_KEY,JSON.stringify(PROF))}catch(e){}}
 const profName=()=>((PROF&&PROF.name)||config[0].name||T('Dowódca','Commander')).trim().slice(0,12)||T('Dowódca','Commander');
-const profLook=()=>({...PROF.look,color:SKINS[PROF.look.color][1]});
+const profLook=()=>({...PROF.look,color:SKINS[PROF.look.color][1],flag:PROF.flag||''});
 const starBits=id=>PROF.stars[id]||0,starCnt=b=>(b&1)+((b>>1)&1)+((b>>2)&1);
 const totalStars=()=>MISSIONS.reduce((a,M)=>a+starCnt(starBits(M.id)),0);
 const missionOpen=i=>i===0||!!PROF.done[MISSIONS[i-1].id];
@@ -3933,10 +3969,10 @@ const CAP='<i class="cap"></i>';
 
 /* ---------- campaign map ---------- */
 let campSup=new Set();
-function campRestore(){if(CAMP.saved){({rounds,roundSec,eventsOn,difficulty,mapChoice,teamMode}=CAMP.saved);CAMP.saved=null}CAMP.on=false;ufoEvery=0}
+function campRestore(){if(CAMP.saved){({rounds,roundSec,eventsOn,difficulty,mapChoice,teamMode}=CAMP.saved);CAMP.saved=null}CAMP.on=false;ufoEvery=0;SP={mode:null};FX.slow=0}
 function campBadge(){const el=$('campBadge');if(!el)return;loadProf();const st=totalStars();
-  el.innerHTML=`<span class="lvlb">${PROF.lvl}</span><span class="cb-t"><b>${T('POZIOM','LEVEL')} ${PROF.lvl}</b><span class="xpbar"><i style="width:${PROF.lvl>=MAXL?100:Math.round(PROF.xp/xpNeed(PROF.lvl)*100)}%"></i></span><em>${st}/${MISSIONS.length*3} ${STAR_SVG(1,'sm')} · ${PROF.caps} ${CAP}</em></span>`}
-function campOpen(sel){loadProf();phase='menu';CAMP.on=false;ufoEvery=0;
+  if($('dailyBtn')&&$('dailyBtn').onclick)spTitle();el.innerHTML=`<span class="lvlb">${PROF.lvl}</span><span class="cb-t"><b>${T('POZIOM','LEVEL')} ${PROF.lvl}</b><span class="xpbar"><i style="width:${PROF.lvl>=MAXL?100:Math.round(PROF.xp/xpNeed(PROF.lvl)*100)}%"></i></span><em>${st}/${MISSIONS.length*3} ${STAR_SVG(1,'sm')} · ${PROF.caps} ${CAP}</em></span>`}
+function campOpen(sel){campRestore();loadProf();phase='menu';CAMP.on=false;ufoEvery=0;
   if(sel==null){sel=PROF.sel||0;const nx=MISSIONS.findIndex(M=>!PROF.done[M.id]);if(sel==null||!missionOpen(sel))sel=nx<0?MISSIONS.length-1:nx}
   CAMP.sel=sel;campSup=new Set();renderCamp();showOverlay('camp')}
 function renderCamp(){const P=PROF;
@@ -3984,7 +4020,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('#hgBody [data-pk
 /* ---------- start / finish ---------- */
 function campStart(i){const M=MISSIONS[i];loadProf();PROF.sel=i;
   let cost=0;const sup=[...campSup].filter(k=>{const s=SUPPLY.find(q=>q[0]===k);if(!s||s[2]>PROF.lvl||PROF.caps-cost<s[1])return false;cost+=s[1];return true});
-  if(!CAMP.saved)CAMP.saved={rounds,roundSec,eventsOn,difficulty,mapChoice,teamMode};
+  SP={mode:null};if(!CAMP.saved)CAMP.saved={rounds,roundSec,eventsOn,difficulty,mapChoice,teamMode};
   CAMP.on=true;CAMP.mi=i;CAMP.winner=null;CAMP.nuked=false;CAMP.sup=sup;CAMP.startCaps=PROF.caps;
   rounds=1;roundSec=M.time||480;eventsOn=!!M.ev;difficulty=M.d;mapChoice=M.map;teamMode='ffa';ufoEvery=M.ufo||0;
   const sg=()=>({dealt:0,taken:0,kills:0,zombies:0,wins:0,best:null,al:0,ufos:0});
@@ -4012,7 +4048,7 @@ function campFinish(){const M=MISSIONS[CAMP.mi],P=loadProf(),p=tanks[0],w=CAMP.w
   const inv={};SHOP.forEach(([id])=>{if(p.inv[id]>0)inv[id]=p.inv[id]});P.inv=inv;
   P.sel=win&&CAMP.mi<MISSIONS.length-1?CAMP.mi+1:CAMP.mi;saveProf();
   const mi=CAMP.mi;campRestore();CAMP.mi=mi;phase='menu';
-  if(win)cgGame('happytime');
+  if(win)cgGame('happytime');medalCheck();
   renderCampRes({M,mi,win,ok,before,xpRows,xp,lv0,xp0,ups,capRows});showOverlay('campres')}
 function renderCampRes(R){const{M,mi,win,ok,before}=R,P=PROF,last=mi===MISSIONS.length-1;
   const unl=R.ups.flatMap(lv=>unlocksAt(lv).map(u=>[lv,...u]));
@@ -4021,7 +4057,7 @@ function renderCampRes(R){const{M,mi,win,ok,before}=R,P=PROF,last=mi===MISSIONS.
    <div class="cr-stars">${[0,1,2].map(k=>`<span class="crs" data-k="${k}">${STAR_SVG(ok[k]||(before>>k&1),ok[k]&&!(before>>k&1)?'new':'')}</span>`).join('')}</div>
    <ul class="cb-obj cr-obj">${OBJ(M).map((t,k)=>`<li class="${ok[k]?'ok':''}">${ok[k]?'✓':'✗'} <span>${esc(t)}</span></li>`).join('')}</ul>
    <div class="cr-grid"><div class="plate cr-xp"><h4>${T('DOŚWIADCZENIE','EXPERIENCE')} <b>+${R.xp} XP</b></h4>${R.xpRows.map(r=>`<div class="crr"><span>${esc(r[0])}</span><b>+${r[1]}</b></div>`).join('')}
-     <div class="cr-lv"><span class="lvlb" id="crLvl">${R.lv0}</span><div class="xpbar"><i id="crXpBar" style="width:${R.lv0>=MAXL?100:Math.round(R.xp0/xpNeed(R.lv0)*100)}%"></i></div><span id="crXpT">${R.xp0} / ${xpNeed(R.lv0)}</span></div></div>
+     <div class="cr-lv"><span class="lvlb" id="crLvl">${R.lv0}</span><div class="xpbar"><i id="crXpBar" style="width:${R.lv0>=MAXL?100:Math.round(R.xp0/xpNeed(R.lv0)*100)}%"></i></div><span id="crXpT">${R.xp0} / ${xpNeed(R.lv0)}</span></div>${goalHTML()}</div>
     <div class="plate cr-cap"><h4>${T('KAPSLE','CAPS')} <b>${P.caps} ${CAP}</b></h4>${R.capRows.filter(r=>r[1]>0).map(r=>`<div class="crr"><span>${esc(r[0])}</span><b>+${r[1]}</b></div>`).join('')||`<p class="note">${T('Tym razem bez łupu.','No loot this time.')}</p>`}</div></div>
    ${R.ups.length?`<div class="plate cr-up" id="crUp" hidden><div class="cu-h">${T('AWANS! POZIOM ','LEVEL UP! LEVEL ')}${R.ups[R.ups.length-1]}</div>${unl.length?`<div class="cu-l">${T('Odblokowane:','Unlocked:')}</div><div class="cu-g">${unl.map(([lv,k,n])=>`<span class="chip c-${k}">${{part:'⚙',color:'🎨',w:'💥',upg:'⬆',sup:'📦'}[k]} ${esc(n)}</span>`).join('')}</div>`:''}</div>`:''}
    <div class="navrow cr-nav"><button class="pill ghost" id="crMap">${T('MAPA KAMPANII','CAMPAIGN MAP')}</button><button class="pill ghost" id="crRetry">${T('POWTÓRZ','RETRY')}</button>${win&&!last?`<button class="bigbtn" id="crNext"><span class="ol s">${T('NASTĘPNA MISJA ▶','NEXT MISSION ▶')}</span></button>`:''}${!win?`<button class="pill ghost" id="crHangar">${T('WARSZTAT ⚙','WORKSHOP ⚙')}</button>`:''}</div>`;
@@ -4331,7 +4367,7 @@ const GFX=(()=>{
   function draw(){
     if(!gfxOn||phase==='menu'||!cv.offsetWidth){if(shown)hide();lastT=0;return}
     if(!glc&&!init())return;if(!ok||gl.isContextLost())return;
-    const now=performance.now(),dt=paused||adPause||hitStop>0?0:Math.min(.05,lastT?(now-lastT)/1000:0);lastT=now;
+    const now=performance.now(),dt=paused||adPause||hitStop>0?0:Math.min(.05,lastT?(now-lastT)/1000:0)*(FX.slow>0?.3:1);lastT=now;
     sizes();
     const box=cv.offsetLeft+','+cv.offsetTop+','+cv.offsetWidth+','+cv.offsetHeight;
     if(box!==sized){sized=box;glc.style.left=cv.offsetLeft+'px';glc.style.top=cv.offsetTop+'px';glc.style.width=cv.offsetWidth+'px';glc.style.height=cv.offsetHeight+'px'}
@@ -4464,11 +4500,187 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(uiSchedule);
 document.addEventListener('click',e=>{if(e.target.closest('#campSectors [data-mi]:not([disabled])')){UI.tab.camp=1;uiSchedule()}},true);
 uiSchedule();
 
+/*RET*/
+/* ---------- reasons to come back: next goal, daily challenge, hit banners, medals, waves ---------- */
+const spStats=()=>{const P=loadProf();P.st=P.st||{};P.medals=P.medals||{};return P};
+
+/* 1. next goal */
+function nextGoal(){const P=loadProf();let need=xpNeed(P.lvl)-P.xp,lv=P.lvl+1;
+  while(lv<=40){const u=unlocksAt(lv);if(u.length)return{lv,xp:need,items:u.map(x=>x[1]),frac:P.xp/(P.xp+need)};need+=xpNeed(lv);lv++}
+  return null}
+function goalHTML(){const g=nextGoal();let head,sub,frac;
+  if(g){head=T('Jeszcze '+g.xp+' XP do poziomu '+g.lv,g.xp+' XP to level '+g.lv);frac=g.frac;
+    sub=T('Odblokujesz: ','Unlocks: ')+g.items.slice(0,3).join(', ')+(g.items.length>3?' +'+(g.items.length-3):'')}
+  else{const P=spStats(),m=MEDALS.find(m=>!P.medals[m.id]);if(!m)return'';const v=Math.min(m.n,m.v(P));
+    head=T('Następny medal: ','Next medal: ')+T(...m.name);sub=T(...m.desc)+' ('+v+'/'+m.n+')';frac=v/m.n}
+  return`<div class="sp-goal" data-nt><b>🎯 ${esc(head)}</b><div class="xpbar"><i style="width:${Math.round(frac*100)}%"></i></div><span>${esc(sub)}</span></div>`}
+/* XP and caps outside the campaign; returns rows for the result screen */
+function spReward(xp,caps){const P=loadProf(),ups=addXp(xp);ups.forEach(l=>caps+=100+50*l);P.caps+=Math.round(caps);saveProf();return{xp:Math.round(xp),caps:Math.round(caps),ups}}
+const rewardHTML=r=>`<div class="sp-rew" data-nt><b>+${r.xp} XP</b><b>+${r.caps} ${CAP}</b>${r.ups.length?`<b class="up">${T('AWANS! POZIOM ','LEVEL UP! LEVEL ')}${r.ups[r.ups.length-1]}</b>`:''}</div>`;
+function quickReward(){const hu=tanks.filter(t=>t.human);if(CAMP.on||SP.mode||hu.length!==1||tanks.length<2)return'';
+  const p=hu[0],top=Math.max(...tanks.map(t=>t.wins)),won=p.wins===top&&top>0&&tanks.filter(t=>t.wins===top).length===1;
+  const r=spReward(p.sg.dealt*.4+p.sg.kills*30+(won?60:15),won?40:10);medalCheck();return rewardHTML(r)+goalHTML()}
+
+/* 3. hit banners and slow motion */
+function spBanner(text,sub){let el=$('spBanner');if(!el){el=document.createElement('div');el.id='spBanner';el.setAttribute('data-nt','');$('stage').appendChild(el)}
+  el.innerHTML=`<b>${esc(text)}</b>${sub?`<span>${esc(sub)}</span>`:''}`;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');el.onanimationend=()=>el.remove()}
+const spCounts=()=>tanks.some(t=>!t.human)&&tanks.filter(t=>t.human).length===1;
+function spShot(t){FX.shot=t.human?{t,hits:new Set(),snipe:false,dbl:false}:null}
+function spBonus(t,caps){if(t.earn){t.cash+=caps;t.earn.dmg+=caps}}
+function spStat(k,n=1){if(!spCounts())return;const P=spStats();P.st[k]=(P.st[k]||0)+n;saveProf();medalCheck()}
+function spHit(src,t,dm){const s=FX.shot;if(!s||s.t!==src||dm<=0)return;s.hits.add(t);
+  if(!s.snipe&&dm>=12&&Math.abs(t.x-src.x)>W*.62){s.snipe=true;spBanner(T('SNAJPER!','SNIPER!'),'+25 '+T('kapsli','caps'));spBonus(src,25);spStat('snipe')}
+  if(!s.dbl&&s.hits.size>=2){s.dbl=true;spBanner(T('DUBLET!','DOUBLE HIT!'),'+40 '+T('kapsli','caps'));spBonus(src,40);spStat('dbl')}}
+function spKill(t){const k=t.lastHit;if(!k||!k.human||!foe(k,t))return;spStat('kills');
+  if(teamsAlive()<=1){FX.slow=1.3;spBanner(T('OSTATNI STRZAŁ!','FINAL SHOT!'))}
+  else spBanner(T('ZNISZCZONY!','DESTROYED!'))}
+
+/* 4. medals; each one gives caps and a pennant for your tank */
+const MEDALS=[
+ {id:'k1',n:1,v:P=>P.st.kills||0,cap:50,flag:['#d8433a','★'],name:['Pierwsza krew','First blood'],desc:['Zniszcz czołg','Destroy a tank']},
+ {id:'k25',n:25,v:P=>P.st.kills||0,cap:250,flag:['#23252a','☠'],name:['Pogromca','Tank buster'],desc:['Zniszcz 25 czołgów','Destroy 25 tanks']},
+ {id:'sn',n:10,v:P=>P.st.snipe||0,cap:200,flag:['#2f7d4f','◎'],name:['Snajper','Sniper'],desc:['10 strzałów „Snajper!”','10 “Sniper!” shots']},
+ {id:'db',n:5,v:P=>P.st.dbl||0,cap:200,flag:['#c27a32','‼'],name:['Dwa w jednym','Two in one'],desc:['5 dubletów','5 double hits']},
+ {id:'uf',n:10,v:P=>P.st.ufo||0,cap:250,flag:['#6a4cc9','👽'],name:['Łowca spodków','Saucer hunter'],desc:['Zestrzel 10 spodków UFO','Shoot down 10 saucers']},
+ {id:'d3',n:3,v:P=>(P.daily&&P.daily.wins)||0,cap:150,flag:['#2f6fb8','☀'],name:['Stały bywalec','Regular'],desc:['Wygraj 3 wyzwania dnia','Win 3 daily challenges']},
+ {id:'s7',n:7,v:P=>(P.daily&&P.daily.best)||0,cap:400,flag:['#e0a400','♛'],name:['Tydzień z rzędu','A week in a row'],desc:['Seria 7 dni','A 7-day streak']},
+ {id:'w5',n:5,v:P=>P.st.wave||0,cap:200,flag:['#8c2f25','V'],name:['Twardziel','Tough one'],desc:['Przetrwaj 5 fal','Survive 5 waves']},
+ {id:'w10',n:10,v:P=>P.st.wave||0,cap:400,flag:['#111111','X'],name:['Nie do zdarcia','Unbreakable'],desc:['Przetrwaj 10 fal','Survive 10 waves']},
+ {id:'st',n:45,v:P=>totalStars(),cap:1000,flag:['#f4ead0','✪'],name:['Komplet gwiazdek','Every star'],desc:['45 gwiazdek w kampanii','45 campaign stars']}];
+const flagOf=id=>{const m=MEDALS.find(m=>m.id===id);return m?m.flag:null};
+function medalCheck(){const P=spStats(),got=MEDALS.filter(m=>!P.medals[m.id]&&m.v(P)>=m.n);if(!got.length)return;
+  got.forEach(m=>{P.medals[m.id]=1;P.caps+=m.cap;if(!P.flag)P.flag=m.id});saveProf();
+  const m=got[0];setTimeout(()=>spBanner(T('MEDAL: ','MEDAL: ')+T(...m.name),'+'+m.cap+' '+T('kapsli i proporzec','caps and a pennant')),1900)}
+
+/* result / info screens share the campaign result overlay */
+function spShow(html){phase='menu';$('crBox').innerHTML=`<div class="sp" data-nt>${html}</div>`;showOverlay('campres')}
+const spNav=btns=>`<div class="navrow cr-nav">${btns.map(([id,label,big])=>big?`<button class="bigbtn" id="${id}"><span class="ol s">${label}</span></button>`:`<button class="pill ghost" id="${id}">${label}</button>`).join('')}</div>`;
+const spOn=(id,fn)=>{const b=$(id);if(b)b.onclick=()=>{audio();sfxClick();fn()}};
+function medalsOpen(){medalCheck();const P=spStats();
+  spShow(`<div class="sign ol">${T('MEDALE','MEDALS')}</div><p class="sp-note">${T('Dotknij zdobytego medalu, żeby powiesić jego proporzec na czołgu.','Tap an earned medal to fly its pennant on your tank.')}</p>
+  <div class="sp-medals">${MEDALS.map(m=>{const has=!!P.medals[m.id],v=Math.min(m.n,m.v(P));return`<button class="sp-medal plate${has?' has':''}${P.flag===m.id?' on':''}" data-m="${m.id}" ${has?'':'disabled'}><i style="background:${has?m.flag[0]:'#55584f'}">${has?m.flag[1]:'?'}</i><span><b>${T(...m.name)}</b><em>${T(...m.desc)} · ${has?(P.flag===m.id?T('na czołgu','on your tank'):T('zdobyty','earned')):v+'/'+m.n}</em></span></button>`}).join('')}</div>
+  ${spNav([['spBack',T('◀ MENU','◀ MENU')]])}`);
+  spOn('spBack',toTitle);
+  $('crBox').querySelectorAll('.sp-medal.has').forEach(b=>b.onclick=()=>{sfxClick();P.flag=P.flag===b.dataset.m?'':b.dataset.m;saveProf();medalsOpen()})}
+
+/* shared battle setup for daily and waves */
+const spSg=()=>({dealt:0,taken:0,kills:0,zombies:0,wins:0,best:null,al:0,ufos:0});
+function spSave(){if(!CAMP.saved)CAMP.saved={rounds,roundSec,eventsOn,difficulty,mapChoice,teamMode};CAMP.on=false;rounds=1;teamMode='ffa';ufoEvery=0}
+function spPlayer(){const P=loadProf();return{name:profName(),human:true,look:profLook(),wins:0,cash:0,inv:{},earn:null,team:0,sg:spSg()}}
+function spEnemy(i,hp,inv){const n=EN_NAMES[i%EN_NAMES.length];return{name:T(n[0],n[1]).toUpperCase(),human:false,look:{...randomLook(),color:ALIEN_HULLS[i%ALIEN_HULLS.length],alien:true},wins:0,cash:0,inv:{...inv},earn:null,team:1,hpMul:hp,sg:spSg()}}
+
+/* 2. daily challenge */
+const RULES=[
+ {n:['Same skoczki','Bouncers only'],d:['Wszyscy strzelają tylko Skoczkiem.','Everyone fires only the Bouncer.'],w:['bounce']},
+ {n:['Deszcz napalmu','Napalm rain'],d:['Wszyscy mają tylko napalm.','Everyone has only napalm.'],w:['napalm']},
+ {n:['Szklane czołgi','Glass tanks'],d:['Wszystkie czołgi mają mniej niż połowę życia.','Every tank has less than half health.'],hp:.45},
+ {n:['Niska grawitacja','Low gravity'],d:['Walka na Księżycu. Zwykłe i ciężkie pociski.','A fight on the Moon. Plain and heavy shells.'],map:5,w:['shell','heavy']},
+ {n:['Wichura','Gale'],d:['Silny wiatr zmienia się co turę.','A strong wind that changes every turn.'],gale:true,map:0},
+ {n:['Inwazja','Invasion'],d:['Spodki UFO wracają bez przerwy.','UFO saucers keep coming back.'],ufo:1,map:4},
+ {n:['Sam na trzech','One against three'],d:['Trzech słabszych wrogów naraz.','Three weaker enemies at once.'],foes:3},
+ {n:['Wiertła','Drills'],d:['Wszyscy strzelają tylko Wiertłem.','Everyone fires only the Drill.'],w:['drill']}];
+const dayStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayNum=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5);
+function dailyState(){const P=loadProf(),D=P.daily||(P.daily={last:'',streak:0,best:0,wins:0}),today=dayStr(),done=D.last===today,
+  alive=D.last&&dayNum(today)-dayNum(D.last)<=1;return{D,today,done,streak:alive?D.streak:0,seed:dayNum(today),rule:RULES[((dayNum(today)%RULES.length)+RULES.length)%RULES.length]}}
+const dailyCaps=streak=>120+10*Math.min(7,streak);
+function dailyOpen(){const S=dailyState();
+  spShow(`<div class="sign ol">${T('WYZWANIE DNIA','DAILY CHALLENGE')}</div>
+  <div class="plate sp-card"><h3>${T(...S.rule.n)}</h3><p>${T(...S.rule.d)}</p></div>
+  <div class="sp-streak">🔥 <b>${S.streak}</b> ${T('dni z rzędu','days in a row')} · ${T('rekord','best')} ${S.D.best}</div>
+  <p class="sp-note">${S.done?T('Dzisiejsza nagroda odebrana. Jutro nowe wyzwanie. Możesz zagrać jeszcze raz dla zabawy.','Today’s reward is claimed. A new challenge tomorrow. You can replay for fun.'):T('Wygraj, żeby dostać 150 XP i '+dailyCaps(S.streak+1)+' kapsli i przedłużyć serię.','Win to get 150 XP, '+dailyCaps(S.streak+1)+' caps and extend your streak.')}</p>
+  ${spNav([['spBack',T('◀ MENU','◀ MENU')],['spRk',T('🏆 RANKING','🏆 RANKING')],['spGo',T('DO BOJU ▶','TO BATTLE ▶'),1]])}`);
+  spOn('spBack',toTitle);spOn('spGo',dailyStart);spOn('spRk',()=>rankOpen('daily',dailyOpen))}
+function dailyStart(){const S=dailyState(),R=S.rule;spSave();SP={mode:'daily',rule:R,winner:null};
+  roundSec=480;eventsOn=false;difficulty=1;mapChoice=R.map!=null?R.map:S.seed%5;ufoEvery=R.ufo||0;
+  const n=R.foes||1,foes=[];withRng(S.seed,()=>{for(let i=0;i<n;i++)foes.push(spEnemy(S.seed+i,n>1?.55:1,{heavy:2}));const p=spPlayer();p.inv={heavy:2};if(R.hp){p.hpMul=R.hp;foes.forEach(f=>f.hpMul=R.hp)}
+    tanks=[p,...foes];round=1;starter=0;toastQ=[];showOverlay(null);startRound()});
+  spRules()}
+function spRules(){const R=SP.rule;if(!R)return;
+  if(R.w)tanks.forEach(t=>{WEAPONS.forEach(w=>{if(!w.move&&!w.jump)t.ammo[w.id]=R.w.includes(w.id)?Infinity:0});t.rb={};t.wi=WI(R.w[0])});
+  if(R.gale){evAct={type:'gale',left:999};wind=(Math.random()<.5?-1:1)*(MAP.windMax+8)}}
+function dailyFinish(){const S=dailyState(),p=tanks[0],win=!!SP.winner&&SP.winner.team===0;let rew='';
+  if(win&&!S.done){const D=S.D;D.streak=S.streak+1;D.last=S.today;D.best=Math.max(D.best,D.streak);D.wins++;rew=rewardHTML(spReward(150,dailyCaps(D.streak)));
+    rkSend('daily',Math.max(1,1000+Math.round(p.hp)*5-(p.turns||0)*20));}
+  else if(!win)rew=rewardHTML(spReward(p.sg.dealt*.2+10,0));
+  medalCheck();const st=dailyState().streak;
+  spShow(`<div class="sign ol ${win?'':'lose'}">${win?T('WYZWANIE ZALICZONE','CHALLENGE WON'):T('NIE TYM RAZEM','NOT THIS TIME')}</div>
+  <div class="sp-streak">🔥 <b>${st}</b> ${T('dni z rzędu','days in a row')}</div>${rew}${goalHTML()}
+  ${spNav([['spBack',T('MENU','MENU')],['spGo',T(win?'JESZCZE RAZ':'SPRÓBUJ ZNOWU',win?'PLAY AGAIN':'TRY AGAIN'),1]])}`);
+  spOn('spBack',toTitle);spOn('spGo',dailyStart)}
+
+/* 5. endless waves: one life, health and ammo carry over */
+const PERKS=[
+ {n:['Naprawa','Repair'],d:['+40 życia','+40 health'],f:()=>SP.bonusHp+=40},
+ {n:['Ciężkie pociski','Heavy shells'],d:['+3 ciężkie pociski','+3 heavy shells'],f:()=>spAmmo('heavy',3)},
+ {n:['Napalm','Napalm'],d:['+2 napalmy','+2 napalm'],f:()=>spAmmo('napalm',2)},
+ {n:['Laser','Laser'],d:['+2 strzały lasera','+2 laser shots'],f:()=>spAmmo('laser',2)},
+ {n:['Atomówka','Nuke'],d:['+1 atomówka','+1 nuke'],f:()=>spAmmo('nuke',1)},
+ {n:['Tarcza','Shield'],d:['Tarcza na start fali','A guard at wave start'],f:()=>SP.shield=true},
+ {n:['Podwójna moc','Double power'],d:['Pierwszy strzał ×2','First shot ×2'],f:()=>SP.dbl=true},
+ {n:['Pancerz','Armor'],d:['+15 do maks. życia','+15 max health'],f:()=>{SP.maxUp+=15;SP.bonusHp+=15}}];
+const spAmmo=(id,n)=>SP.p.inv[id]=(SP.p.inv[id]||0)+n;
+const waveBest=()=>{const P=spStats();return P.st.wave||0};
+function wavesOpen(){spShow(`<div class="sign ol">${T('FALE OBCYCH','ALIEN WAVES')}</div>
+  <div class="plate sp-card"><h3>${T('Jedno życie, coraz trudniej','One life, harder and harder')}</h3><p>${T('Życie i amunicja przechodzą dalej. Po każdej fali wybierasz wzmocnienie.','Health and ammo carry over. After each wave you pick an upgrade.')}</p></div>
+  <div class="sp-streak">🏆 ${T('Twój rekord: ','Your record: ')}<b>${waveBest()}</b> ${T('fal','waves')}</div>
+  ${spNav([['spBack',T('◀ MENU','◀ MENU')],['spRk',T('🏆 RANKING','🏆 RANKING')],['spGo',T('START ▶','START ▶'),1]])}`);
+  spOn('spBack',toTitle);spOn('spGo',wavesStart);spOn('spRk',()=>rankOpen('waves',wavesOpen))}
+function wavesStart(){spSave();const P=loadProf(),p=spPlayer();p.upg={...P.upg};p.inv={heavy:3,napalm:1};SP={mode:'waves',wave:1,p,hp:null,bonusHp:0,maxUp:0,shield:false,dbl:false,winner:null,kills:0};waveRound()}
+function waveRound(){const n=SP.wave,cnt=Math.min(3,1+Math.floor((n-1)/3)),hp=(cnt>1?.45:.6)+.07*n,p=SP.p;
+  roundSec=480;eventsOn=n>=3;difficulty=n<3?0:n<7?1:2;mapChoice=(n-1)%MAPS.length;ufoEvery=n>=4&&n%2===0?3:0;
+  const foes=[];for(let i=0;i<cnt;i++)foes.push(spEnemy(n*3+i,hp,[INV0,INV1,INV2][difficulty]));
+  p.wins=0;tanks=[p,...foes];round=1;starter=0;toastQ=[];SP.winner=null;showOverlay(null);startRound();
+  p.st={...p.st,maxHp:p.st.maxHp+SP.maxUp};
+  p.hp=Math.min(p.st.maxHp,SP.hp==null?p.st.maxHp:SP.hp+25+SP.bonusHp);SP.bonusHp=0;
+  if(SP.shield){p.shield=50;SP.shield=false}if(SP.dbl){p.dbl=true;SP.dbl=false}
+  toast(T('FALA ','WAVE ')+n)}
+function wavesSend(){const P=spStats(),n=SP.done||0;if(n>(P.st.sent||0)){P.st.sent=n;saveProf();rkSend('waves',n)}}
+function wavesFinish(){const p=SP.p,win=!!SP.winner&&SP.winner.team===0&&p.alive,P=spStats();
+  if(win){const n=SP.wave;SP.hp=p.hp;SP.done=n;syncInv();P.st.wave=Math.max(P.st.wave||0,n);const r=spReward(40+10*n,30+10*n);medalCheck();
+    const pick=[...PERKS].sort(()=>Math.random()-.5).slice(0,3);
+    spShow(`<div class="sign ol">${T('FALA '+n+' ODPARTA','WAVE '+n+' CLEARED')}</div>${rewardHTML(r)}
+    <p class="sp-note">${T('Życie: ','Health: ')+Math.ceil(p.hp)+T(' (+25 przed następną falą). Wybierz wzmocnienie:',' (+25 before the next wave). Pick an upgrade:')}</p>
+    <div class="sp-perks">${pick.map((k,i)=>`<button class="sp-perk plate" data-k="${i}"><b>${T(...k.n)}</b><em>${T(...k.d)}</em></button>`).join('')}</div>
+    ${spNav([['spBack',T('ZAKOŃCZ','QUIT')]])}`);
+    spOn('spBack',()=>{wavesSend();toTitle()});
+    $('crBox').querySelectorAll('.sp-perk').forEach(b=>b.onclick=()=>{sfxBuy();pick[+b.dataset.k].f();SP.wave++;waveRound()});return}
+  const done=SP.wave-1;wavesSend();
+  spShow(`<div class="sign ol lose">${T('KONIEC','GAME OVER')}</div><div class="sp-streak">🏆 ${T('Przetrwane fale: ','Waves survived: ')}<b>${done}</b> · ${T('rekord','record')} ${waveBest()}</div>
+  ${goalHTML()}${spNav([['spBack',T('MENU','MENU')],['spGo',T('JESZCZE RAZ','PLAY AGAIN'),1]])}`);
+  spOn('spBack',toTitle);spOn('spGo',wavesStart)}
+
+/* 6. shared ranking (Firebase Firestore, same project as the first game); one collection, one sort field */
+const RK={url:'https://firestore.googleapis.com/v1/projects/pancerny-kanion/databases/(default)/documents',key:'AIzaSyD94iINKYZLF7OuuYs9yM8-s3vGHaLTjHw',col:'canyon_scores'};
+const rkBase=board=>board==='waves'?0:dayNum(dayStr())*1e6;
+async function rkSend(board,score){if(!(score>0))return;const int=v=>({integerValue:String(Math.round(v))}),str=v=>({stringValue:String(v)});
+  try{await fetch(`${RK.url}/${RK.col}?key=${RK.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:str(profName().slice(0,12)),score:int(score),rank:int(rkBase(board)+score),board:str(board),date:str(dayStr()),cid:str(Date.now().toString(36)+Math.random().toString(36).slice(2,7))}})})}catch(e){}}
+async function rkTop(board){const lim=(op,v)=>({fieldFilter:{field:{fieldPath:'rank'},op,value:{integerValue:String(v)}}}),b=rkBase(board);
+  const r=await fetch(`${RK.url}:runQuery?key=${RK.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:RK.col}],where:{compositeFilter:{op:'AND',filters:[lim('GREATER_THAN',b),lim('LESS_THAN',b+1e6)]}},orderBy:[{field:{fieldPath:'rank'},direction:'DESCENDING'}],limit:8}})});
+  if(!r.ok)throw new Error(r.status);const j=await r.json();return(Array.isArray(j)?j:[]).filter(x=>x.document).map(x=>({name:String(x.document.fields.name?.stringValue||'?').slice(0,12),score:+(x.document.fields.score?.integerValue||0)}))}
+function rankOpen(board,back){const waves=board==='waves';
+  spShow(`<div class="sign ol">${T('RANKING','RANKING')}</div><div class="sp-streak">${waves?T('Najwięcej fal','Most waves'):T('Wyzwanie dnia – dzisiaj','Daily challenge – today')}</div>
+  <div class="plate sp-rank" id="spRank">${T('Wczytywanie…','Loading…')}</div>
+  <p class="sp-note">${T('Twój wynik widzą inni pod nazwą „','Others see your score under the name “')}${esc(profName())}${T('”. Nazwę zmienisz w Warsztacie.','”. Change it in the Workshop.')}</p>
+  ${spNav([['spBack',T('◀ WSTECZ','◀ BACK')]])}`);
+  spOn('spBack',back);const el=$('spRank');
+  rkTop(board).then(l=>{el.innerHTML=l.length?'<ol>'+l.map(r=>`<li><span>${esc(r.name)}</span><b>${r.score}${waves?'':T(' pkt',' pts')}</b></li>`).join('')+'</ol>':T('Jeszcze nikt. Zagraj i bądź pierwszy!','No one yet. Play and be first!')})
+    .catch(()=>el.textContent=T('Ranking jest teraz niedostępny.','The ranking is unavailable right now.'))}
+
+function spFinish(){if(SP.mode==='daily')dailyFinish();else wavesFinish()}
+function spTitle(){const d=$('dailyBtn');if(!d)return;const S=dailyState();
+  d.innerHTML=`<span class="ol s">${T('WYZWANIE DNIA','DAILY')}</span>${S.done?'<i class="sp-tick">✓</i>':'<i class="sp-dot">!</i>'}`;
+  $('waveBtn').innerHTML=`<span class="ol s">${T('FALE','WAVES')}</span>`;
+  $('medalBtn').textContent=T('MEDALE ','MEDALS ')+Object.keys(spStats().medals).length+'/'+MEDALS.length}
+$('dailyBtn').onclick=()=>{audio();sfxClick();dailyOpen()};$('waveBtn').onclick=()=>{audio();sfxClick();wavesOpen()};$('medalBtn').onclick=()=>{audio();sfxClick();medalsOpen()};
+spTitle();
+/*/RET*/
+
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);if(phase!=='menu')perfTick(now-last);last=now;
   toastBusy-=dt;if(toastBusy<=0&&toastQ.length){showToast(toastQ.shift());toastBusy=1.45}
   musicFrame();
-  if(phase!=='menu'){const hs=hitStop>0&&!paused;if(hs)hitStop-=dt;if(!paused&&!adPause&&!hs)update(dt);camUpdate(paused||adPause||hs?0:dt);render()}
+  if(phase!=='menu'){const hs=hitStop>0&&!paused;if(hs)hitStop-=dt;if(FX.slow>0&&!paused)FX.slow-=dt;if(!paused&&!adPause&&!hs)update(FX.slow>0?dt*.3:dt);camUpdate(paused||adPause||hs?0:dt);render()}
   GFX.frame();
   time+=dt;if(!$('title').hidden)drawTitleArt();
   hud();requestAnimationFrame(frame)}
